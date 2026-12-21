@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquettes Abui ngan</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="intro">
+  <h1>Maquettes de la Poissonnerie Abui ngan</h1>
+  <p>Écrans pour téléphone. Produits, prix, noms et chiffres sont fictifs.</p>
+  <nav><a href="#boutique">Boutique en ligne</a><a href="#comptoir">Au comptoir</a><a href="#admin">Administration</a></nav>
+</header>
+
+<main>
+<section class="groupe">
+  <h2>Boutique en ligne</h2>
+  <div class="rangee">
+
+    <figure id="boutique">
+      <figcaption>Catalogue</figcaption>
+      <div class="tel">
+        <div class="entete logo"><img src="assets/logo.jpg" alt="Poissonnerie Abui ngan"></div>
+        <div class="corps">
+          <p>La qualité d'abord, le sourire après.</p>
+          <div class="filtres"><span class="actif">Tout</span><span>Mer</span><span>Eau douce</span><span>Découpés</span><span>Autres</span></div>
+          <ul class="liste">
+            <li><img src="assets/bar.jpg" alt=""><span class="nom"><b>Maquereau</b><span class="montant">2 200 FCFA</span> le kg</span><button class="plus" aria-label="Ajouter du maquereau">+</button></li>
+            <li><img src="assets/poisson-1.jpg" alt=""><span class="nom"><b>Carpe</b><span class="montant">3 000 FCFA</span> le kg</span><button class="plus" aria-label="Ajouter de la carpe">+</button></li>
+            <li><img src="assets/crevettes.jpg" alt=""><span class="nom"><b>Crevettes</b><span class="montant">7 500 FCFA</span> le kg<small class="alerte">Plus que 3 kg</small></span><button class="plus" aria-label="Ajouter des crevettes">+</button></li>
+            <li><img src="assets/decoupe.jpg" alt=""><span class="nom"><b>Poulet découpé</b><span class="montant">2 800 FCFA</span> le kg</span><button class="plus" aria-label="Ajouter du poulet">+</button></li>
+            <li class="epuise"><img src="assets/tilapia.jpg" alt=""><span class="nom"><b>Tilapia</b><span class="montant">2 800 FCFA</span> le kg<small>Épuisé pour aujourd'hui</small></span></li>
+          </ul>
+        </div>
+        <nav class="barre"><a href="#boutique" aria-current="page">Poissons</a><a href="#panier">Panier (2)</a><a href="#commande">Mes achats</a></nav>
+      </div>
+    </figure>
+
+    <figure id="panier">
+      <figcaption>Panier</figcaption>
+      <div class="tel">
+        <div class="entete"><h3>Votre panier</h3></div>
+        <div class="corps">
+          <div class="pesee">
+            <div class="tete"><b>Maquereau</b><span class="montant">6 600 FCFA</span></div>
+            <div class="reglage"><button aria-label="Retirer 500 g">−</button><span class="kg">3,0<small>kg</small></span><button aria-label="Ajouter 500 g">+</button></div>
+            <div class="graduation"></div>
+          </div>
+          <div class="pesee">
+            <div class="tete"><b>Carpe</b><span class="montant">6 000 FCFA</span></div>
+            <div class="reglage"><button aria-label="Retirer 500 g">−</button><span class="kg">2,0<small>kg</small></span><button aria-label="Ajouter 500 g">+</button></div>
+            <div class="graduation"></div>
+          </div>
+          <div class="totaux"><div class="final"><span>Total provisoire</span><span class="montant">12 600 FCFA</span></div></div>
+          <p class="note">Le prix final est calculé après la pesée de votre commande.</p>
+          <button class="bouton bas">Passer la commande</button>
+        </div>
+        <nav class="barre"><a href="#boutique">Poissons</a><a href="#panier" aria-current="page">Panier (2)</a><a href="#commande">Mes achats</a></nav>
+      </div>
+    </figure>
+
+    <figure id="commande">
+      <figcaption>Coordonnées et paiement</figcaption>
+      <div class="tel">
+        <div class="entete"><h3>Livraison et paiement</h3></div>
+        <div class="corps">
+          <label>Nom et prénom<input autocomplete="name" placeholder="Marie Ngo"></label>
+          <label>Téléphone<input type="tel" inputmode="numeric" placeholder="6 XX XX XX XX"></label>
+          <label>Adresse de livraison<input placeholder="Quartier, repère"></label>
+          <fieldset>
+            <legend>Paiement</legend>
+            <label class="choix"><input type="radio" name="paiement" checked>Espèces à la livraison</label>
+            <label class="choix"><input type="radio" name="paiement">Orange Money</label>
+          </fieldset>
+          <div class="totaux bas">
+            <div><span>Poissons</span><span>12 600 FCFA</span></div>
+            <div><span>Livraison</span><span>1 000 FCFA</span></div>
+            <div class="final"><span>À payer</span><span class="montant">13 600 FCFA</span></div>
+          </div>
+          <button class="bouton">Confirmer la commande</button>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="groupe">
+  <h2>Au comptoir</h2>
+  <div class="rangee">
+
+    <figure id="comptoir">
+      <figcaption>Client, après le scan du QR code</figcaption>
+      <div class="tel">
+        <div class="entete"><h3>Qu'avez-vous choisi ?</h3></div>
+        <div class="corps">
+          <ul class="liste">
+            <li><img src="assets/bar.jpg" alt=""><span class="nom"><b>Maquereau</b>5 kg</span><span class="montant">11 000</span></li>
+            <li><img src="assets/poisson-1.jpg" alt=""><span class="nom"><b>Carpe</b>3 kg</span><span class="montant">9 000</span></li>
+            <li><img src="assets/bar.jpg" alt=""><span class="nom"><b>Bar</b>2 kg</span><span class="montant">7 000</span></li>
+          </ul>
+          <label>Ajouter un autre poisson<select><option>Choisir</option><option>Crevettes</option></select></label>
+          <div class="totaux bas"><div class="final"><span>Montant provisoire</span><span class="montant">27 000 FCFA</span></div></div>
+          <p class="note">Le vendeur pèse vos poissons avant de confirmer le prix.</p>
+          <button class="bouton">Envoyer au vendeur</button>
+        </div>
+      </div>
+    </figure>
+
+    <figure id="validation">
+      <figcaption>Vendeur, pesée et encaissement</figcaption>
+      <div class="tel">
+        <div class="entete"><h3>Demande n° 14</h3></div>
+        <div class="corps">
+          <div class="pesee">
+            <div class="tete"><b>Maquereau</b><span class="montant">11 440 FCFA</span></div>
+            <div class="reglage"><button aria-label="Retirer 100 g">−</button><span class="kg">5,2<small>kg</small></span><button aria-label="Ajouter 100 g">+</button></div>
+            <div class="graduation"></div>
+            <p class="note">Déclaré par le client : 5 kg</p>
+          </div>
+          <ul class="liste">
+            <li><span class="nom"><b>Carpe</b>3 kg</span><span class="montant">9 000</span></li>
+            <li><span class="nom"><b>Bar</b>1,9 kg (déclaré 2 kg)</span><span class="montant">6 650</span></li>
+          </ul>
+          <label>Réduction<select><option>Plus de 25 000 FCFA : 500 FCFA</option><option>Aucune</option></select></label>
+          <fieldset>
+            <legend>Paiement reçu</legend>
+            <label class="choix"><input type="radio" name="encaisse" checked>Espèces</label>
+            <label class="choix"><input type="radio" name="encaisse">Orange Money vérifié</label>
+          </fieldset>
+          <div class="totaux bas"><div class="final"><span>À encaisser</span><span class="montant">26 590 FCFA</span></div></div>
+          <button class="bouton">Valider la vente</button>
+        </div>
+      </div>
+    </figure>
+
+    <figure id="facture">
+      <figcaption>Facture reçue par le client</figcaption>
+      <div class="tel">
+        <div class="entete"><h3>Facture AN-2026-0142</h3></div>
+        <div class="corps">
+          <p>Poissonnerie Abui ngan<br>6 79 64 69 07 / 6 58 81 51 01<br>21 décembre 2026 à 10 h 42</p>
+          <div class="totaux">
+            <div><span>Maquereau, 5,2 kg à 2 200</span><span>11 440</span></div>
+            <div><span>Carpe, 3 kg à 3 000</span><span>9 000</span></div>
+            <div><span>Bar, 1,9 kg à 3 500</span><span>6 650</span></div>
+            <div><span>Réduction</span><span>− 500</span></div>
+            <div class="final"><span>Total</span><span class="montant">26 590 FCFA</span></div>
+            <div><span>Espèces</span><span class="ok">Payé</span></div>
+          </div>
+          <p>Merci et à bientôt.</p>
+          <button class="bouton bas">Partager la facture</button>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="groupe">
+  <h2>Administration</h2>
+  <div class="rangee">
+
+    <figure id="admin">
+      <figcaption>Tableau de bord</figcaption>
+      <div class="tel">
+        <div class="entete"><h3>Aujourd'hui, lundi 21</h3></div>
+        <div class="corps">
+          <div class="chiffre">Ventes du jour<span class="montant">184 500 FCFA</span>23 ventes au comptoir, 6 commandes en ligne</div>
+          <div class="totaux">
+            <div><span>Encaissé</span><b>171 000</b></div>
+            <div><span>À recevoir</span><b>13 500</b></div>
+            <div><span>Coût des marchandises vendues</span><b>121 000</b></div>
+            <div><span>Marge brute</span><b>63 500</b></div>
+            <div><span>Dépenses</span><b>22 000</b></div>
+            <div class="final"><span>Résultat estimé</span><span class="montant">41 500 FCFA</span></div>
+          </div>
+          <div class="graphe">
+            <h4>Ventes sur 7 jours, en milliers de FCFA</h4>
+            <div class="barres">
+              <div>128<i style="height:44%"></i>mar</div><div>156<i style="height:53%"></i>mer</div><div>149<i style="height:51%"></i>jeu</div><div>201<i style="height:69%"></i>ven</div><div>248<i style="height:85%"></i>sam</div><div>173<i style="height:59%"></i>dim</div><div>185<i style="height:63%"></i>lun</div>
+            </div>
+          </div>
+          <p class="alerte">Stock faible : carpe et crevettes</p>
+        </div>
+        <nav class="barre"><a href="#admin" aria-current="page">Accueil</a><a href="#stocks">Stocks</a><a href="#commandes">Commandes</a><a href="#finances">Finances</a></nav>
+      </div>
+    </figure>
+
+    <figure id="stocks">
+      <figcaption>Stocks</figcaption>
+      <div class="tel">
+        <div class="entete"><h3>Stocks</h3></div>
+        <div class="corps">
+          <ul class="liste">
+            <li><span class="nom"><b>Carpe</b><small class="alerte">Sous le seuil de 10 kg</small></span><span class="montant">6 kg</span></li>
+            <li><span class="nom"><b>Crevettes</b><small class="alerte">Sous le seuil de 5 kg</small></span><span class="montant">3 kg</span></li>
+            <li><span class="nom"><b>Maquereau</b><small class="ok">Suffisant</small></span><span class="montant">42 kg</span></li>
+            <li><span class="nom"><b>Bar</b><small class="ok">Suffisant</small></span><span class="montant">18 kg</span></li>
+          </ul>
+          <h3>Lots de maquereau, le plus ancien d'abord</h3>
+          <ul class="liste">
+            <li><span class="nom"><b>Arrivé le 18 décembre</b><small>Reste 12 kg sur 50, acheté 1 450 le kg</small></span></li>
+            <li><span class="nom"><b>Arrivé le 20 décembre</b><small>Reste 30 kg sur 30, acheté 1 500 le kg</small></span></li>
+          </ul>
+          <button class="bouton bas">Ajouter un arrivage</button>
+        </div>
+        <nav class="barre"><a href="#admin">Accueil</a><a href="#stocks" aria-current="page">Stocks</a><a href="#commandes">Commandes</a><a href="#finances">Finances</a></nav>
+      </div>
+    </figure>
+
+    <figure id="commandes">
+      <figcaption>Commandes et livraisons</figcaption>
+      <div class="tel">
+        <div class="entete"><h3>Commandes</h3></div>
+        <div class="corps">
+          <div class="filtres"><span class="actif">À traiter (3)</span><span>En livraison</span><span>Livrées</span></div>
+          <ul class="liste">
+            <li><span class="nom"><b>Marie Ngo</b>Nouvelle commande<small>Maquereau 3 kg, carpe 2 kg</small></span><span class="montant">13 600</span></li>
+            <li><span class="nom"><b>Paul Essomba</b>En préparation<small>Bar 4 kg, Orange Money <span class="ok">payé</span></small></span><span class="montant">15 000</span></li>
+            <li><span class="nom"><b>Awa Bello</b>Prête pour livraison<small>Crevettes 1,5 kg, à encaisser</small></span><span class="montant">12 250</span></li>
+          </ul>
+          <label>Livreur pour Awa Bello<select><option>Choisir un livreur</option><option>Éric</option></select></label>
+          <button class="bouton">Envoyer en livraison</button>
+        </div>
+        <nav class="barre"><a href="#admin">Accueil</a><a href="#stocks">Stocks</a><a href="#commandes" aria-current="page">Commandes</a><a href="#finances">Finances</a></nav>
+      </div>
+    </figure>
+
+    <figure id="finances">
+      <figcaption>Clôture de la journée</figcaption>
+      <div class="tel">
+        <div class="entete"><h3>Clôture du 21 décembre</h3></div>
+        <div class="corps">
+          <div class="totaux">
+            <div><span>Ventes au comptoir</span><b>142 000</b></div>
+            <div><span>Ventes en ligne</span><b>42 500</b></div>
+            <div><span>Encaissé en espèces</span><b>128 500</b></div>
+            <div><span>Encaissé par Orange Money</span><b>42 500</b></div>
+            <div><span>Paiements en attente</span><b>13 500</b></div>
+          </div>
+          <div class="totaux">
+            <div><span>Glace</span><b>8 000</b></div>
+            <div><span>Transport</span><b>10 000</b></div>
+            <div><span>Emballages</span><b>4 000</b></div>
+            <div class="final"><span>Dépenses en espèces</span><span class="montant">22 000</span></div>
+          </div>
+          <label>Espèces comptées dans la caisse<input inputmode="numeric" value="106 000"></label>
+          <p class="alerte">Il manque 500 FCFA (attendu : 106 500).</p>
+          <button class="bouton bas">Clôturer la journée</button>
+        </div>
+        <nav class="barre"><a href="#admin">Accueil</a><a href="#stocks">Stocks</a><a href="#commandes">Commandes</a><a href="#finances" aria-current="page">Finances</a></nav>
+      </div>
+    </figure>
+  </div>
+</section>
+</main>
+</body>
+</html>

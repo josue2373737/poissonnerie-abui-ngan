@@ -14,6 +14,7 @@ Le développement peut commencer avec des produits fictifs.
 ## 2. Informations à demander à la propriétaire
 
 - [ ] Liste des produits avec le prix au kilo et la catégorie
+- [ ] Vend-elle aussi du poulet, de la viande ou des saucisses ? L'affiche en montre, le cahier des charges ne parle que de poissons et produits de la mer
 - [ ] Photos des produits (prises au téléphone, sur fond propre)
 - [ ] Fichier du logo ou de l'affiche en haute qualité, s'il existe
 - [ ] Adresse de la boutique et horaires

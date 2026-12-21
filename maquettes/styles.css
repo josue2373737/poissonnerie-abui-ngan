@@ -1,0 +1,95 @@
+:root {
+  --marine: #012e52;
+  --lagon: #75d0f1;
+  --ecume: #eaf8fc;
+  --glace: #b3ddeb;
+  --aiguille: #c0202e;
+  --paye: #146c43;
+  --titre: "Oswald", "Arial Narrow", sans-serif;
+  --texte: "Source Sans 3", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font: 16px/1.4 var(--texte); color: var(--marine); background: #d5e6ee; font-variant-numeric: tabular-nums; }
+h1, h2, h3, .montant, .kg { font-family: var(--titre); font-weight: 600; line-height: 1.15; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--aiguille); outline-offset: 2px; }
+
+.intro { padding: 32px 20px 8px; max-width: 1200px; margin: auto; }
+.intro h1 { font-size: 30px; }
+.intro nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+.groupe { padding: 24px 20px; max-width: 1200px; margin: auto; }
+.groupe > h2 { font-size: 22px; margin-bottom: 16px; }
+.rangee { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+figure { width: 100%; max-width: 360px; scroll-margin-top: 16px; }
+figcaption { margin-bottom: 8px; font-weight: 600; }
+
+.tel { background: var(--ecume); border: 8px solid var(--marine); border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; min-height: 740px; }
+.entete { padding: 18px 16px; background-color: var(--lagon);
+  background-image: radial-gradient(circle at 50% 0, transparent 13px, rgba(255,255,255,.55) 14px, transparent 15px),
+                    radial-gradient(circle at 50% 0, transparent 13px, rgba(255,255,255,.55) 14px, transparent 15px);
+  background-size: 28px 18px; background-position: 0 0, 14px 9px; }
+.entete h3 { font-size: 22px; }
+.entete.logo { padding: 0; background: none; }
+.entete.logo img { display: block; width: 100%; }
+.corps { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.barre { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--marine); color: #fff; }
+.barre a { text-align: center; padding: 16px 4px; text-decoration: none; font-size: 14px; border-top: 4px solid transparent; }
+.barre a[aria-current] { border-top-color: var(--lagon); font-weight: 700; }
+
+.filtres { display: flex; gap: 8px; overflow-x: auto; }
+.filtres span { flex: none; padding: 8px 12px; border: 1px solid var(--glace); border-radius: 20px; background: #fff; font-size: 14px; }
+.filtres span.actif { background: var(--marine); color: #fff; border-color: var(--marine); }
+
+.liste { list-style: none; background: #fff; border-radius: 10px; }
+.liste li { display: flex; align-items: center; gap: 12px; padding: 12px; }
+.liste li + li { border-top: 1px solid var(--glace); }
+.liste img { width: 56px; height: 64px; object-fit: cover; border-radius: 8px; }
+.liste .nom { flex: 1; min-width: 0; }
+.nom b { display: block; font-size: 18px; }
+.nom small { display: block; font-size: 14px; }
+.montant { font-size: 18px; white-space: nowrap; }
+.plus { width: 48px; height: 48px; border: 0; border-radius: 10px; background: var(--marine); color: #fff; font-size: 26px; }
+.epuise img { filter: grayscale(1); opacity: .5; }
+.alerte { color: var(--aiguille); font-weight: 700; }
+.ok { color: var(--paye); font-weight: 700; }
+
+/* la pesée : élément signature */
+.pesee { background: #fff; border-radius: 10px; padding: 12px; }
+.pesee .tete { display: flex; justify-content: space-between; align-items: baseline; }
+.pesee .reglage { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.pesee .kg { font-size: 44px; }
+.pesee .kg small { font-size: 18px; margin-left: 4px; }
+.pesee button { width: 56px; height: 48px; border-radius: 10px; border: 2px solid var(--marine); background: #fff; color: var(--marine); font-size: 24px; }
+.graduation { height: 16px; position: relative; margin-top: 4px;
+  background: repeating-linear-gradient(90deg, var(--marine) 0 2px, transparent 2px 40px) bottom / 100% 14px no-repeat,
+              repeating-linear-gradient(90deg, var(--glace) 0 1px, transparent 1px 8px) bottom / 100% 8px no-repeat; }
+.graduation::after { content: ""; position: absolute; left: calc(50% - 7px); top: -2px; border: 7px solid transparent; border-top: 12px solid var(--aiguille); }
+
+.totaux { background: #fff; border-radius: 10px; padding: 12px; }
+.totaux div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.totaux .final { border-top: 2px solid var(--marine); margin-top: 6px; padding-top: 8px; align-items: baseline; font-weight: 700; }
+.totaux .final .montant { font-size: 30px; }
+
+.bouton { display: block; width: 100%; min-height: 52px; border: 0; border-radius: 10px; background: var(--marine); color: #fff; font: 700 18px var(--texte); }
+.bas { margin-top: auto; }
+.note { font-size: 14px; }
+label { display: block; font-weight: 600; }
+input, select { width: 100%; min-height: 48px; margin-top: 4px; padding: 0 12px; border: 1px solid var(--glace); border-radius: 10px; background: #fff; font: 16px var(--texte); color: var(--marine); }
+fieldset { border: 0; display: grid; gap: 8px; }
+legend { font-weight: 600; margin-bottom: 6px; }
+.choix { display: flex; gap: 10px; align-items: center; padding: 14px 12px; background: #fff; border: 2px solid var(--glace); border-radius: 10px; font-weight: 400; }
+.choix input { width: 20px; min-height: 20px; margin: 0; accent-color: var(--marine); }
+.choix:has(:checked) { border-color: var(--marine); }
+
+.chiffre { background: var(--marine); color: #fff; border-radius: 10px; padding: 16px; }
+.chiffre .montant { display: block; font-size: 44px; }
+.graphe { background: #fff; border-radius: 10px; padding: 12px; }
+.graphe h4 { font-size: 16px; }
+.barres { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 140px; margin-top: 8px; text-align: center; font-size: 14px; }
+.barres div { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.barres i { display: block; background: var(--lagon); border-radius: 4px 4px 0 0; }
+.barres div:last-child i { background: var(--marine); }
+.totaux b, .totaux div > span:last-child { white-space: nowrap; }
+.filtres { scrollbar-width: none; }
