@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useChargement } from '../lib/useChargement'
 import { useEnvoi } from '../lib/useEnvoi'
 import { enGrammes, fcfa, montantLigne } from '../lib/format'
-import { retenirCommande, usePanier } from '../lib/panier'
+import { retenirCommande, useNettoyagePanier, usePanier } from '../lib/panier'
 import type { ModePaiement, Produit } from '../lib/types'
 
 export default function Commande() {
@@ -12,6 +12,7 @@ export default function Commande() {
   const { panier, brut, changer } = usePanier()
   const produits = useChargement<Produit[]>(() => supabase.from('produits').select('*').eq('actif', true))
   const reglages = useChargement<{ frais_livraison: number }>(() => supabase.from('reglages').select('frais_livraison').single())
+  useNettoyagePanier(produits.donnees)
   const [mode, setMode] = useState<ModePaiement>('especes')
   // Une fois la commande partie, le panier vidé ne doit pas renvoyer vers l'écran du panier.
   const partie = useRef(false)

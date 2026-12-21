@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { supabase } from '../lib/supabase'
 import { useChargement } from '../lib/useChargement'
 import { enGrammes, fcfa, kg, montantLigne } from '../lib/format'
-import { usePanier } from '../lib/panier'
+import { useNettoyagePanier, usePanier } from '../lib/panier'
 import Pesee from '../components/Pesee'
 import BarreClient from '../components/BarreClient'
 import type { Produit } from '../lib/types'
@@ -10,6 +10,7 @@ import type { Produit } from '../lib/types'
 export default function Panier() {
   const { donnees, erreur } = useChargement<Produit[]>(() => supabase.from('produits').select('*').eq('actif', true))
   const { panier, changer } = usePanier()
+  useNettoyagePanier(donnees)
   const lignes = donnees ? panier.map(a => ({ ...a, produit: donnees.find(p => p.id === a.id)!, grammes: enGrammes(a.saisie) || 0 })).filter(l => l.produit) : []
   const total = lignes.reduce((s, l) => s + montantLigne(l.grammes, l.produit.prix_kg), 0)
   const bloque = lignes.some(l => l.grammes <= 0 || l.grammes > l.produit.stock_g)

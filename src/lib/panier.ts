@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 export type Article = { id: string; saisie: string }
 
@@ -21,3 +21,13 @@ export const commandesEnregistrees = () => JSON.parse(lire('commandes')) as stri
 export const retenirCommande = (jeton: string) =>
   ecrire('commandes', [jeton, ...commandesEnregistrees().filter(j => j !== jeton)].slice(0, 20))
 export const oublierCommandes = () => ecrire('commandes', [])
+
+/** Retire du panier les produits qui ne sont plus vendus, pour qu'ils ne bloquent pas la commande. */
+export function useNettoyagePanier(produits: { id: string }[] | null) {
+  const { panier, changer } = usePanier()
+  useEffect(() => {
+    if (!produits) return
+    const restants = panier.filter(a => produits.some(p => p.id === a.id))
+    if (restants.length !== panier.length) changer(restants)
+  })
+}
