@@ -15,11 +15,11 @@ export default function Ventes() {
   const [probleme, setProbleme] = useState('')
 
   const validees = donnees?.filter(v => v.statut === 'validee') ?? []
-  const total = validees.reduce((s, v) => s + v.total, 0)
-  const encaisse = validees.reduce((s, v) => s + (v.paiements?.statut === 'paye' ? v.total : 0), 0)
+  const total = validees.reduce((s, v) => s + v.total + v.frais, 0)
+  const encaisse = validees.reduce((s, v) => s + (v.paiements?.statut === 'paye' ? v.total + v.frais : 0), 0)
 
   async function confirmer(v: Vente) {
-    if (!confirm(`Confirmer que ${fcfa(v.total)} ont bien été reçus ?`)) return
+    if (!confirm(`Confirmer que ${fcfa(v.total + v.frais)} ont bien été reçus ?`)) return
     const { error } = await supabase.rpc('confirmer_paiement', { p_vente: v.id })
     setProbleme(error?.message ?? '')
     recharger()
@@ -40,8 +40,8 @@ export default function Ventes() {
         {donnees?.map(v => (
           <div className="totaux" key={v.id}>
             <div><b>{v.facture}</b><span>{heure(v.validee_le!)}</span></div>
-            <p className="note">{v.lignes_vente.map(l => `${l.nom} ${kg(l.poids_g)}`).join(', ')}</p>
-            <div className="final"><span>{v.statut === 'annulee' ? 'Annulée' : 'Total'}</span><b className="montant">{fcfa(v.total)}</b></div>
+            <p className="note">{v.canal === 'en_ligne' && 'Commande en ligne. '}{v.lignes_vente.map(l => `${l.nom} ${kg(l.poids_g)}`).join(', ')}</p>
+            <div className="final"><span>{v.statut === 'annulee' ? 'Annulée' : 'Total'}</span><b className="montant">{fcfa(v.total + v.frais)}</b></div>
             {v.paiements && (
               <div>
                 <span>{libelleMode[v.paiements.mode]}{v.paiements.reference && `, ${v.paiements.reference}`}</span>

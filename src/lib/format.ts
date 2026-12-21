@@ -24,3 +24,12 @@ export const heure = (date: string) => new Date(date).toLocaleTimeString('fr-FR'
 /** 2500 grammes deviennent « 2,5 » dans un champ de saisie. */
 export const enSaisie = (grammes: number) => String(grammes / 1000).replace('.', ',')
 export const montantLigne = (grammes: number, prixKg: number) => Math.round((grammes * prixKg) / 1000)
+
+export const libelleStatut = {
+  nouvelle: 'Nouvelle commande', attente: 'En attente de confirmation', confirmee: 'Confirmée', preparation: 'En préparation',
+  prete: 'Prête pour livraison', livraison: 'En cours de livraison', livree: 'Livrée', annulee: 'Annulée',
+} as const
+export const libelleCategorie: Record<string, string> = {
+  marchandises: 'Achat de marchandises', transport: 'Transport', glace: 'Glace et conservation', electricite: 'Électricité',
+  emballages: 'Emballages', entretien: 'Entretien', livraison: 'Livraison', salaires: 'Salaires', autres: 'Autres charges',
+}

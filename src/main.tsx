@@ -12,6 +12,10 @@ import Catalogue from './pages/Catalogue'
 import Connexion from './pages/Connexion'
 import Comptoir from './pages/Comptoir'
 import Facture from './pages/Facture'
+import Panier from './pages/Panier'
+import Commande from './pages/Commande'
+import Suivi from './pages/Suivi'
+import MesCommandes from './pages/MesCommandes'
 import Admin from './pages/admin/Admin'
 import Vendeur from './pages/vendeur/Vendeur'
 
@@ -21,6 +25,11 @@ const page = (charger: () => Promise<{ default: React.ComponentType }>) => async
 const routeur = createBrowserRouter([
   { path: '/', element: <Catalogue /> },
   { path: '/connexion', element: <Connexion /> },
+  { path: '/panier', element: <Panier /> },
+  { path: '/commande', element: <Commande /> },
+  { path: '/suivi/:jeton', element: <Suivi /> },
+  { path: '/mes-commandes', element: <MesCommandes /> },
+  { path: '/livraisons', lazy: page(() => import('./pages/Livraisons')) },
   { path: '/comptoir', element: <Comptoir /> },
   { path: '/facture/:jeton', element: <Facture /> },
   {
@@ -42,6 +51,9 @@ const routeur = createBrowserRouter([
       { path: 'stocks/:id', lazy: page(() => import('./pages/admin/StockProduit')) },
       { path: 'plus', lazy: page(() => import('./pages/admin/Plus')) },
       { path: 'ventes', lazy: page(() => import('./pages/admin/Ventes')) },
+      { path: 'commandes', lazy: page(() => import('./pages/admin/Commandes')) },
+      { path: 'depenses', lazy: page(() => import('./pages/admin/Depenses')) },
+      { path: 'rapports', lazy: page(() => import('./pages/admin/Rapports')) },
       { path: 'reductions', lazy: page(() => import('./pages/admin/Promotions')) },
       { path: 'qr', lazy: page(() => import('./pages/admin/QrCode')) },
       { path: 'equipe', lazy: page(() => import('./pages/admin/Equipe')) },

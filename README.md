@@ -14,17 +14,18 @@ Application web installable (PWA) pour gérer la poissonnerie depuis un smartpho
 - [Maquettes mobiles](maquettes/index.html) : ouvrir le fichier dans un navigateur
 - [Installation et premier compte](docs/installation.md)
 - [Vente au comptoir](docs/vente-au-comptoir.md)
+- [Guide d'utilisation](docs/guide-utilisation.md)
 
 ## Technologies prévues
 
-React + Vite + TypeScript, Vite PWA, Supabase (PostgreSQL, authentification, stockage). Hébergement à confirmer.
+React + Vite + TypeScript, Vite PWA, Supabase (PostgreSQL, authentification, stockage). Hébergement : Cloudflare (configuré, pas encore en ligne).
 
 ## Avancement
 
 - [ ] Phase 1 : conception et identité graphique (livrée, à valider par la propriétaire)
 - [ ] Phase 2 : catalogue et administration (développée, pas encore essayée avec de vraies données)
 - [ ] Phase 3 : ventes physiques par QR code (développée, à essayer)
-- [ ] Phase 4 : boutique en ligne
-- [ ] Phase 5 : finances et livraisons
-- [ ] Phase 6 : personnalisation et fidélisation
+- [ ] Phase 4 : boutique en ligne (développée, à essayer)
+- [ ] Phase 5 : finances et livraisons (développée, à essayer)
+- [ ] Phase 6 : personnalisation et fidélisation (en partie)
 - [ ] Phase 7 : tests et mise en production

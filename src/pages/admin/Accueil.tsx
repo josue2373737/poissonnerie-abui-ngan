@@ -1,39 +1,27 @@
 import { Link } from 'react-router'
 import { supabase } from '../../lib/supabase'
 import { useChargement } from '../../lib/useChargement'
+import { useActualisation } from '../../lib/useActualisation'
 import { aujourdhui, fcfa, kg } from '../../lib/format'
-import type { Produit, Vente } from '../../lib/types'
-
-type LotEnStock = { restant_g: number; cout_kg: number }
-type Sortie = { quantite_g: number; lots: { cout_kg: number } | null }
-type Perte = { quantite_g: number; lots: { cout_kg: number } | null }
+import Barres from '../../components/Barres'
+import { lireRapport } from './Rapports'
+import type { Produit, Rapport } from '../../lib/types'
 
 export default function Accueil() {
-  const debutMois = aujourdhui().slice(0, 8) + '01T00:00:00+01:00'
+  const auj = aujourdhui()
+  const semaine = new Date(Date.parse(auj) - 6 * 86400_000).toISOString().slice(0, 10)
+  const jourJ = useChargement<Rapport>(() => lireRapport(auj, auj))
+  const sept = useChargement<Rapport>(() => lireRapport(semaine, auj))
   const produits = useChargement<Produit[]>(() => supabase.from('produits').select('*').eq('actif', true).order('nom'))
-  const lots = useChargement<LotEnStock[]>(() => supabase.from('lots').select('restant_g, cout_kg').gt('restant_g', 0))
-  const pertes = useChargement<Perte[]>(() =>
-    supabase.from('mouvements_stock').select('quantite_g, lots(cout_kg)')
-      .in('type', ['perte', 'deterioration']).gte('cree_le', debutMois)
-      .returns<Perte[]>())
+  const lots = useChargement<{ restant_g: number; cout_kg: number }[]>(() => supabase.from('lots').select('restant_g, cout_kg').gt('restant_g', 0))
+  useActualisation(jourJ.recharger, 30)
 
-  const ventes = useChargement<Vente[]>(() =>
-    supabase.from('ventes').select('*, paiements(*)').eq('statut', 'validee').eq('jour', aujourdhui()).returns<Vente[]>())
-  const sorties = useChargement<Sortie[]>(() =>
-    supabase.from('mouvements_stock').select('quantite_g, lots(cout_kg), ventes!inner(statut, jour)')
-      .eq('type', 'vente').eq('ventes.statut', 'validee').eq('ventes.jour', aujourdhui()).returns<Sortie[]>())
-
-  const chiffre = ventes.donnees?.reduce((s, v) => s + v.total, 0)
-  const encaisse = ventes.donnees?.reduce((s, v) => s + (v.paiements?.statut === 'paye' ? v.total : 0), 0)
-  const coutVendu = sorties.donnees?.reduce((s, m) => s - (m.quantite_g * (m.lots?.cout_kg ?? 0)) / 1000, 0)
-  const montant = (n: number | undefined) => (n === undefined ? '…' : fcfa(n))
-
+  const r = jourJ.donnees
   const valeur = lots.donnees?.reduce((s, l) => s + (l.restant_g * l.cout_kg) / 1000, 0)
   const poids = lots.donnees?.reduce((s, l) => s + l.restant_g, 0)
-  const poidsPerdu = pertes.donnees?.reduce((s, m) => s - m.quantite_g, 0)
-  const valeurPerdue = pertes.donnees?.reduce((s, m) => s - (m.quantite_g * (m.lots?.cout_kg ?? 0)) / 1000, 0)
   const faibles = produits.donnees?.filter(p => p.stock_g <= p.seuil_g)
-  const erreur = produits.erreur || lots.erreur || pertes.erreur || ventes.erreur || sorties.erreur
+  const erreur = jourJ.erreur || produits.erreur || lots.erreur
+  const ligne = (nom: string, v: number | undefined) => <div><span>{nom}</span><b>{v === undefined ? '…' : fcfa(v)}</b></div>
 
   return (
     <>
@@ -42,27 +30,23 @@ export default function Accueil() {
         {erreur && <p className="alerte" role="alert">{erreur}</p>}
         <div className="chiffre">
           Ventes du jour
-          <span className="montant">{montant(chiffre)}</span>
-          {ventes.donnees ? `${ventes.donnees.length} vente${ventes.donnees.length > 1 ? 's' : ''}` : ''}
+          <span className="montant">{r ? fcfa(r.ca) : '…'}</span>
+          {r ? `${r.nombre} vente${r.nombre > 1 ? 's' : ''}` : ''}
         </div>
         <div className="totaux">
-          <div><span>Encaissé</span><b>{montant(encaisse)}</b></div>
-          <div><span>À recevoir ou à vérifier</span><b>{montant(chiffre === undefined || encaisse === undefined ? undefined : chiffre - encaisse)}</b></div>
-          <div><span>Coût des marchandises vendues</span><b>{montant(coutVendu)}</b></div>
-          <div><span>Marge brute</span><b>{montant(chiffre === undefined || coutVendu === undefined ? undefined : chiffre - coutVendu)}</b></div>
+          {ligne('Commandes en ligne', r?.en_ligne)}
+          {ligne('Encaissé', r ? r.especes + r.orange : undefined)}
+          {ligne('À recevoir ou à vérifier', r?.attente)}
+          {ligne('Dépenses', r?.depenses)}
+          {ligne('Marge brute', r?.marge)}
+          {ligne('Résultat estimé', r?.resultat)}
         </div>
-        <div className="chiffre">
-          Valeur du stock au prix d'achat
-          <span className="montant">{valeur === undefined ? '…' : fcfa(valeur)}</span>
-          {poids === undefined ? '' : `${kg(poids)} en chambre froide`}
-        </div>
-        <div className="totaux">
-          <div><span>Pertes depuis le début du mois</span><b>{poidsPerdu === undefined ? '…' : kg(poidsPerdu)}</b></div>
-          <div><span>Coût de ces pertes</span><b>{valeurPerdue === undefined ? '…' : fcfa(valeurPerdue)}</b></div>
-        </div>
+        <Link className="bouton secondaire" to="/admin/rapports">Rapports et clôture</Link>
+        {sept.donnees && <Barres jours={sept.donnees.par_jour} />}
         <h2>Stock à surveiller</h2>
+        <p>{valeur === undefined ? '' : `${kg(poids!)} en stock, soit ${fcfa(valeur)} au prix d'achat.`}</p>
         {produits.donnees?.length === 0 ? (
-          <p><Link to="/admin/produits/nouveau">Ajoutez votre premier produit</Link> pour suivre son stock.</p>
+          <p><Link to="/admin/produits/nouveau">Ajoutez votre premier produit</Link> pour commencer.</p>
         ) : faibles?.length === 0 ? (
           <p className="ok">Tous les produits sont au-dessus de leur seuil.</p>
         ) : (
@@ -77,7 +61,6 @@ export default function Accueil() {
             ))}
           </ul>
         )}
-        <p className="note">Les dépenses et le résultat estimé arriveront en phase 5.</p>
       </main>
     </>
   )

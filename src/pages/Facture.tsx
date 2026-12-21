@@ -43,6 +43,7 @@ export default function Facture() {
                 <div key={l.nom}><span>{l.nom}, {kg(l.poids_g)} à {fcfa(l.prix_kg)}</span><b>{fcfa(l.montant)}</b></div>
               ))}
               {f.remise > 0 && <div><span>Réduction</span><b>− {fcfa(f.remise)}</b></div>}
+              {f.frais > 0 && <div><span>Livraison</span><b>{fcfa(f.frais)}</b></div>}
               <div className="final"><span>{f.statut === 'a_valider' ? 'Montant provisoire' : 'Total'}</span><b className="montant">{fcfa(f.total)}</b></div>
               {f.mode && f.paiement && <div><span>{libelleMode[f.mode]}</span><b className={f.paiement === 'paye' ? 'ok' : 'alerte'}>{libellePaiement[f.paiement]}</b></div>}
             </div>

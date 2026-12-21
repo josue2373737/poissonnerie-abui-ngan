@@ -85,3 +85,25 @@ legend { font-weight: 600; margin-bottom: 6px; }
   body, .ecran { background: #fff; }
   .totaux, .affichette { border-radius: 0; }
 }
+
+.filtres { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.filtres button { flex: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--glace); border-radius: 20px; background: #fff; color: var(--marine); font: 14px var(--texte); cursor: pointer; }
+.filtres button.actif { background: var(--marine); color: #fff; border-color: var(--marine); }
+.plus:disabled { background: #fff; color: var(--paye); border-color: var(--paye); }
+.actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; align-items: stretch; }
+.totaux p { margin: 4px 0; }
+.pastille { display: inline-block; min-width: 18px; margin-left: 4px; padding: 0 5px; border-radius: 9px; background: var(--aiguille); color: #fff; font-size: 12px; font-weight: 700; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.totaux > .part { flex-wrap: wrap; }
+.part i { display: block; flex-basis: 100%; height: 6px; border-radius: 0 4px 4px 0; background: #1c6ea4; }
+.graphe { background: #fff; border-radius: 10px; padding: 12px; }
+.graphe h2 { margin: 0 0 4px; }
+.barres { display: flex; align-items: flex-end; height: 130px; margin-top: 8px; border-bottom: 1px solid var(--glace); }
+.barres button { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.barres i { display: block; width: 100%; max-width: 24px; border-radius: 4px 4px 0 0; background: #1c6ea4; }
+.barres button.actif i { background: var(--marine); }
+.axe { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: 12px; }
+summary { min-height: 40px; padding-top: 10px; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: right; padding: 4px; border-top: 1px solid var(--glace); }
+th:first-child, td:first-child { text-align: left; }
