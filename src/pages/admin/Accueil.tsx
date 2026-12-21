@@ -59,6 +59,8 @@ export default function Accueil() {
           </Link>
         </div>
 
+        <div className="colonnes">
+        <section>
         {sept.donnees && <Courbe titre="Ventes de la semaine" jours={sept.donnees.par_jour} />}
 
         <h2>Argent du jour</h2>
@@ -71,6 +73,8 @@ export default function Accueil() {
         </div>
         <Link className="bouton secondaire" to="/admin/rapports">Rapports et clôture</Link>
 
+        </section>
+        <section>
         <h2>Stocks faibles</h2>
         {!!poids && <p>{kg(poids)} en stock, soit {fcfa(valeur!)} au prix d'achat.</p>}
         {produits.donnees?.length === 0 ? (
@@ -105,6 +109,8 @@ export default function Accueil() {
             ))}
           </ul>
         )}
+        </section>
+        </div>
       </main>
     </>
   )

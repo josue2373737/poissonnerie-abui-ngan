@@ -5,4 +5,6 @@ export const supabase = createClient(
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
 )
 
-export const urlPhoto = (chemin: string) => supabase.storage.from('produits').getPublicUrl(chemin).data.publicUrl
+// Un chemin commençant par « / » désigne une photo d'illustration livrée avec l'application.
+export const estIllustration = (chemin: string) => chemin.startsWith('/')
+export const urlPhoto = (chemin: string) => (estIllustration(chemin) ? chemin : supabase.storage.from('produits').getPublicUrl(chemin).data.publicUrl)

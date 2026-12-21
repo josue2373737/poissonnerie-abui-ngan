@@ -24,7 +24,7 @@ export default function Admin() {
     )
   }
   return (
-    <div className="ecran">
+    <div className="ecran gestion">
       <Outlet />
       <nav className="barre">
         <NavLink to="/admin" end>Accueil</NavLink>

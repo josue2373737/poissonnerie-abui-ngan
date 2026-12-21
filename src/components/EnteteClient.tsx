@@ -11,10 +11,15 @@ export default function EnteteClient() {
 
   return (
     <header className="haut">
-      <button className="icone" aria-expanded={ouvert} aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setOuvert(!ouvert)}>
+      <button className="icone bouton-menu" aria-expanded={ouvert} aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setOuvert(!ouvert)}>
         {ouvert ? <Fermer /> : <Menu />}
       </button>
       <Marque />
+      <nav className="liens">
+        <Link to="/">La boutique</Link>
+        <Link to="/mes-commandes">Mes commandes</Link>
+        <Link to="/connexion">Accès du personnel</Link>
+      </nav>
       <Link className="icone" to="/panier" aria-label={`Panier, ${panier.length} produit${panier.length > 1 ? 's' : ''}`}>
         <Sac />
         {!!panier.length && <span className="pastille">{panier.length}</span>}

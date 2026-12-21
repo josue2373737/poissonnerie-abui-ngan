@@ -31,7 +31,9 @@ export default function Commandes() {
         </div>
         {erreur && <p className="alerte" role="alert">{erreur}</p>}
         {donnees?.length === 0 && <p>Aucune commande ici.</p>}
-        {donnees?.map(c => <Carte key={c.id} c={c} livreurs={livreurs.donnees ?? []} recharger={recharger} />)}
+        <div className="grille">
+          {donnees?.map(c => <Carte key={c.id} c={c} livreurs={livreurs.donnees ?? []} recharger={recharger} />)}
+        </div>
       </main>
     </>
   )
