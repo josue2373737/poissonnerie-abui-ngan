@@ -1,0 +1,26 @@
+# Poissonnerie Abui ngan
+
+![Affiche de la poissonnerie](docs/assets/affiche-abui-ngan.webp)
+
+> La qualité d'abord, le sourire après.
+
+Application web installable (PWA) pour gérer la poissonnerie depuis un smartphone : boutique en ligne, vente en boutique par QR code, stocks au kilogramme, commandes, livraisons et finances. Devise : FCFA.
+
+## Documents
+
+- [Cahier des charges](docs/cahier-des-charges.md)
+- [Ce qu'il faut avant de commencer](docs/prerequis.md)
+
+## Technologies prévues
+
+React + Vite + TypeScript, Vite PWA, Supabase (PostgreSQL, authentification, stockage). Hébergement à confirmer.
+
+## Avancement
+
+- [ ] Phase 1 : conception et identité graphique
+- [ ] Phase 2 : catalogue et administration
+- [ ] Phase 3 : ventes physiques par QR code
+- [ ] Phase 4 : boutique en ligne
+- [ ] Phase 5 : finances et livraisons
+- [ ] Phase 6 : personnalisation et fidélisation
+- [ ] Phase 7 : tests et mise en production
