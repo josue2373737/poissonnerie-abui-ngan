@@ -21,7 +21,7 @@ React + Vite + TypeScript, Vite PWA, Supabase (PostgreSQL, authentification, sto
 ## Avancement
 
 - [ ] Phase 1 : conception et identité graphique (livrée, à valider par la propriétaire)
-- [ ] Phase 2 : catalogue et administration (développée, à essayer avec de vrais produits)
+- [x] Phase 2 : catalogue et administration (essayée avec succès le 21 décembre 2026)
 - [ ] Phase 3 : ventes physiques par QR code
 - [ ] Phase 4 : boutique en ligne
 - [ ] Phase 5 : finances et livraisons
