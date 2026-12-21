@@ -25,6 +25,7 @@ export default function FicheProduit() {
       description: String(champs.get('description')).trim() || null,
       categorie_id: champs.get('categorie') || null,
       prix_kg, seuil_g,
+      etiquette: String(champs.get('etiquette')).trim() || null,
       actif: champs.get('actif') === 'on',
     }
     const fichier = champs.get('photo') as File
@@ -66,6 +67,10 @@ export default function FicheProduit() {
             </label>
             <label>Alerte quand le stock descend à, en kg<input name="seuil" inputMode="decimal" defaultValue={produit.seuil_g ? produit.seuil_g / 1000 : ''} /></label>
             <label>Description, facultative<input name="description" defaultValue={produit.description ?? ''} /></label>
+            <label>Étiquette sur la photo, facultative
+              <input name="etiquette" list="etiquettes" maxLength={30} defaultValue={produit.etiquette ?? ''} />
+            </label>
+            <datalist id="etiquettes">{['Arrivage du jour', 'Très demandé', 'Sélection locale', 'Prêt à cuisiner', 'Bon plan'].map(e => <option key={e} value={e} />)}</datalist>
             {produit.photo && <img className="apercu" src={urlPhoto(produit.photo)} alt={`Photo actuelle de ${produit.nom}`} />}
             <label>Photo<input name="photo" type="file" accept="image/*" /></label>
             <label className="choix"><input name="actif" type="checkbox" defaultChecked={produit.actif ?? true} />Visible dans le catalogue</label>

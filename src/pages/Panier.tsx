@@ -4,7 +4,7 @@ import { useChargement } from '../lib/useChargement'
 import { enGrammes, fcfa, kg, montantLigne } from '../lib/format'
 import { useNettoyagePanier, usePanier } from '../lib/panier'
 import Pesee from '../components/Pesee'
-import BarreClient from '../components/BarreClient'
+import EnteteClient from '../components/EnteteClient'
 import type { Produit } from '../lib/types'
 
 export default function Panier() {
@@ -17,7 +17,8 @@ export default function Panier() {
 
   return (
     <div className="ecran">
-      <header className="entete"><h1>Votre panier</h1></header>
+      <EnteteClient />
+      <div className="entete"><h1>Votre panier</h1></div>
       <main>
         {erreur && <p className="alerte" role="alert">{erreur}</p>}
         {!panier.length && <p>Votre panier est vide. <Link to="/">Choisissez vos produits</Link>.</p>}
@@ -35,7 +36,6 @@ export default function Panier() {
           </div>
         )}
       </main>
-      <BarreClient />
     </div>
   )
 }

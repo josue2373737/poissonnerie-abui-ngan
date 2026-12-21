@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabase'
 import { useChargement } from '../lib/useChargement'
 import { fcfa, jour, libelleStatut } from '../lib/format'
 import { commandesEnregistrees, oublierCommandes } from '../lib/panier'
-import BarreClient from '../components/BarreClient'
+import EnteteClient from '../components/EnteteClient'
 import type { SuiviCommande } from '../lib/types'
 
 type Connue = SuiviCommande & { jeton: string }
@@ -19,7 +19,8 @@ export default function MesCommandes() {
 
   return (
     <div className="ecran">
-      <header className="entete"><h1>Mes commandes</h1></header>
+      <EnteteClient />
+      <div className="entete"><h1>Mes commandes</h1></div>
       <main>
         {erreur && <p className="alerte" role="alert">{erreur}</p>}
         {donnees?.length === 0 && <p>Aucune commande passée depuis ce téléphone.</p>}
@@ -39,7 +40,6 @@ export default function MesCommandes() {
           </>
         )}
       </main>
-      <BarreClient />
     </div>
   )
 }

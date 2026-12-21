@@ -1,7 +1,7 @@
 export type Role = 'admin' | 'vendeur' | 'livreur'
 export type Profil = { id: string; email: string | null; nom: string; telephone: string | null; role: Role | null; actif: boolean }
 export type Categorie = { id: string; nom: string; ordre: number }
-export type Produit = {
+export type Produit = { etiquette: string | null;
   id: string; categorie_id: string | null; nom: string; description: string | null; photo: string | null
   prix_kg: number; seuil_g: number; stock_g: number; actif: boolean
 }

@@ -31,3 +31,9 @@ export function useNettoyagePanier(produits: { id: string }[] | null) {
     if (restants.length !== panier.length) changer(restants)
   })
 }
+
+export function useFavoris() {
+  const favoris = JSON.parse(useSyncExternalStore(abonner, () => lire('favoris'))) as string[]
+  const basculer = (id: string) => ecrire('favoris', favoris.includes(id) ? favoris.filter(f => f !== id) : [...favoris, id])
+  return { favoris, basculer }
+}

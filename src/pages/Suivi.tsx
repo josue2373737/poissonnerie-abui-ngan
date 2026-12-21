@@ -4,7 +4,7 @@ import { useChargement } from '../lib/useChargement'
 import { useActualisation } from '../lib/useActualisation'
 import { enSaisie, fcfa, jour, kg, libelleMode, libellePaiement, libelleStatut } from '../lib/format'
 import { retenirCommande, usePanier } from '../lib/panier'
-import BarreClient from '../components/BarreClient'
+import EnteteClient from '../components/EnteteClient'
 import type { SuiviCommande } from '../lib/types'
 
 export default function Suivi() {
@@ -25,7 +25,8 @@ export default function Suivi() {
 
   return (
     <div className="ecran">
-      <header className="entete"><h1>{c ? `Commande ${c.numero}` : 'Commande'}</h1></header>
+      <EnteteClient />
+      <div className="entete"><h1>{c ? `Commande ${c.numero}` : 'Commande'}</h1></div>
       <main>
         {erreur && <p className="alerte" role="alert">{erreur}</p>}
         {donnees && !c && <p>Cette commande est introuvable.</p>}
@@ -43,7 +44,6 @@ export default function Suivi() {
           </>
         )}
       </main>
-      <BarreClient />
     </div>
   )
 }

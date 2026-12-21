@@ -3,7 +3,7 @@ import { supabase } from '../../lib/supabase'
 import { useChargement } from '../../lib/useChargement'
 import { useEnvoi } from '../../lib/useEnvoi'
 import { aujourdhui, enEntier, fcfa, jour, kg, libelleCategorie } from '../../lib/format'
-import Barres from '../../components/Barres'
+import Courbe from '../../components/Courbe'
 import type { Rapport } from '../../lib/types'
 
 const decaler = (date: string, jours: number) => new Date(Date.parse(date) + jours * 86400_000).toISOString().slice(0, 10)
@@ -55,7 +55,7 @@ export default function Rapports() {
               {ligne('Encaissé par Orange Money', r.orange)}
               {ligne('En attente de paiement', r.attente)}
             </div>
-            {r.par_jour.length > 1 && <Barres jours={r.par_jour} />}
+            {r.par_jour.length > 1 && <Courbe key={debut + fin} titre="Ventes par jour" jours={r.par_jour} />}
             {!!r.produits.length && (
               <>
                 <h2>Produits les plus vendus</h2>

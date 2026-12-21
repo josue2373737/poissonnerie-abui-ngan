@@ -2,39 +2,36 @@
 
 Tirée de l'affiche de la poissonnerie : le bleu marine du nom, l'eau claire du fond, les écailles et l'aiguille rouge de la balance.
 
+Depuis le 21 décembre 2026, l'apparence reprend la maquette faite sur Bolt : fonds clairs, titres aérés, un mot en italique, grandes cartes produit.
+
 ## Couleurs
 
 | Nom | Code | Usage |
 |---|---|---|
-| Marine | `#012E52` | Texte, barres, boutons principaux |
-| Lagon | `#75D0F1` | En-têtes, sélection |
-| Écume | `#EAF8FC` | Fond des écrans |
-| Glace | `#B3DDEB` | Séparations, contours |
-| Aiguille | `#C0202E` | Pesée et alertes uniquement |
-| Vert payé | `#146C43` | Paiement confirmé, stock suffisant |
-
-Le texte est en Marine sur Écume ou blanc. Sur Lagon, toujours du Marine, jamais du blanc.
+| Marine | `#0B3E58` | Boutons principaux, barre du bas, blocs sombres |
+| Profond | `#082D43` | Titres, bandeau d'annonce, pied de page |
+| Pétrole | `#0B5C7D` | Mot en italique, surtitres, logo |
+| Brume | `#EAF7F9` à `#C3E2ED` | Accueil de la boutique, emplacement des photos |
+| Fond | `#F8FBFC` | Fond des écrans |
+| Aiguille | `#C0202E` | Pesée, alertes, favoris |
+| Vert | `#146C43` | Disponible, paiement confirmé |
 
 ## Typographie
 
-| Rôle | Police | Raison |
-|---|---|---|
-| Titres, poids et montants | Oswald 600 | Condensée et haute, comme l'enseigne |
-| Texte et formulaires | Source Sans 3 | Très lisible sur petit écran |
-| Nom « Abui ngan » | Image du logo | L'écriture de l'affiche reste intacte |
-
-Tailles en pixels : 14, 16, 18, 22, 30, 44. Jamais moins de 14. Les montants utilisent des chiffres alignés.
+| Rôle | Police |
+|---|---|
+| Titres et montants | Manrope |
+| Mot mis en avant, nom de la poissonnerie | Playfair Display italique |
+| Texte et formulaires | DM Sans |
 
 ## Élément signature : la pesée
 
 Le poids est toujours l'information la plus grande à l'écran quand on le saisit : grand chiffre, graduation de balance et repère rouge. Il sert au panier, au comptoir et à la validation du vendeur.
 
-Les écailles n'apparaissent que dans les en-têtes.
-
 ## Composants
 
-- Boutons : hauteur minimale 48 px, coins de 10 px. Un seul bouton principal par écran.
-- Listes : une ligne par produit, photo à gauche, prix au kilo sous le nom.
+- Boutons : hauteur minimale 48 px, coins de 10 px, cartes de 14 px. Un seul bouton principal par écran.
+- Boutique : deux cartes par ligne avec photo, étiquette facultative et favori. Administration : listes d'une ligne par élément.
 - Statuts : mot écrit en toutes lettres avec une couleur, jamais la couleur seule.
 - Navigation : barre en bas, cinq entrées au maximum.
 

@@ -19,7 +19,7 @@ Pour l'installer sur le téléphone :
 
 | Pour | Aller dans |
 |---|---|
-| Ajouter un produit, changer un prix | Plus, Produits |
+| Ajouter un produit, sa photo, son étiquette (« Arrivage du jour »…), changer un prix | Plus, Produits |
 | Enregistrer un arrivage, une perte, une correction | Stocks, puis le produit |
 | Vendre en boutique | Ventes, Servir au comptoir |
 | Traiter une commande | Commandes : Confirmer, Peser et préparer, Envoyer en livraison |
