@@ -18,7 +18,7 @@ Application web installable (PWA) pour gérer la poissonnerie depuis un smartpho
 
 ## Technologies prévues
 
-React + Vite + TypeScript, Vite PWA, Supabase (PostgreSQL, authentification, stockage). Hébergement : Cloudflare (configuré, pas encore en ligne).
+React + Vite + TypeScript, Vite PWA, Supabase (PostgreSQL, authentification, stockage). Hébergement : Cloudflare, en ligne sur https://abui-ngan.pehajosuemagloire.workers.dev (mise à jour : `npm run mettre-en-ligne`).
 
 ## Avancement
 

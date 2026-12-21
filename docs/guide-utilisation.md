@@ -1,5 +1,14 @@
 # Guide d'utilisation
 
+## Ouvrir l'application
+
+Adresse : https://abui-ngan.pehajosuemagloire.workers.dev
+
+Pour l'installer sur le téléphone :
+
+- Android, avec Chrome : menu ⋮, puis **Installer l'application** ou **Ajouter à l'écran d'accueil**.
+- iPhone, avec Safari : bouton **Partager**, puis **Sur l'écran d'accueil**.
+
 ## Client (sans compte)
 
 - **Commander** : choisir les produits, ouvrir **Panier**, régler les poids, puis **Passer la commande**.
