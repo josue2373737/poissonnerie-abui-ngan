@@ -2,9 +2,10 @@ import { Link } from 'react-router'
 import { supabase } from '../../lib/supabase'
 import { useChargement } from '../../lib/useChargement'
 import { aujourdhui, fcfa, kg } from '../../lib/format'
-import type { Produit } from '../../lib/types'
+import type { Produit, Vente } from '../../lib/types'
 
 type LotEnStock = { restant_g: number; cout_kg: number }
+type Sortie = { quantite_g: number; lots: { cout_kg: number } | null }
 type Perte = { quantite_g: number; lots: { cout_kg: number } | null }
 
 export default function Accueil() {
@@ -16,18 +17,40 @@ export default function Accueil() {
       .in('type', ['perte', 'deterioration']).gte('cree_le', debutMois)
       .returns<Perte[]>())
 
+  const ventes = useChargement<Vente[]>(() =>
+    supabase.from('ventes').select('*, paiements(*)').eq('statut', 'validee').eq('jour', aujourdhui()).returns<Vente[]>())
+  const sorties = useChargement<Sortie[]>(() =>
+    supabase.from('mouvements_stock').select('quantite_g, lots(cout_kg), ventes!inner(statut, jour)')
+      .eq('type', 'vente').eq('ventes.statut', 'validee').eq('ventes.jour', aujourdhui()).returns<Sortie[]>())
+
+  const chiffre = ventes.donnees?.reduce((s, v) => s + v.total, 0)
+  const encaisse = ventes.donnees?.reduce((s, v) => s + (v.paiements?.statut === 'paye' ? v.total : 0), 0)
+  const coutVendu = sorties.donnees?.reduce((s, m) => s - (m.quantite_g * (m.lots?.cout_kg ?? 0)) / 1000, 0)
+  const montant = (n: number | undefined) => (n === undefined ? '…' : fcfa(n))
+
   const valeur = lots.donnees?.reduce((s, l) => s + (l.restant_g * l.cout_kg) / 1000, 0)
   const poids = lots.donnees?.reduce((s, l) => s + l.restant_g, 0)
   const poidsPerdu = pertes.donnees?.reduce((s, m) => s - m.quantite_g, 0)
   const valeurPerdue = pertes.donnees?.reduce((s, m) => s - (m.quantite_g * (m.lots?.cout_kg ?? 0)) / 1000, 0)
   const faibles = produits.donnees?.filter(p => p.stock_g <= p.seuil_g)
-  const erreur = produits.erreur || lots.erreur || pertes.erreur
+  const erreur = produits.erreur || lots.erreur || pertes.erreur || ventes.erreur || sorties.erreur
 
   return (
     <>
       <header className="entete"><h1>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</h1></header>
       <main>
         {erreur && <p className="alerte" role="alert">{erreur}</p>}
+        <div className="chiffre">
+          Ventes du jour
+          <span className="montant">{montant(chiffre)}</span>
+          {ventes.donnees ? `${ventes.donnees.length} vente${ventes.donnees.length > 1 ? 's' : ''}` : ''}
+        </div>
+        <div className="totaux">
+          <div><span>Encaissé</span><b>{montant(encaisse)}</b></div>
+          <div><span>À recevoir ou à vérifier</span><b>{montant(chiffre === undefined || encaisse === undefined ? undefined : chiffre - encaisse)}</b></div>
+          <div><span>Coût des marchandises vendues</span><b>{montant(coutVendu)}</b></div>
+          <div><span>Marge brute</span><b>{montant(chiffre === undefined || coutVendu === undefined ? undefined : chiffre - coutVendu)}</b></div>
+        </div>
         <div className="chiffre">
           Valeur du stock au prix d'achat
           <span className="montant">{valeur === undefined ? '…' : fcfa(valeur)}</span>
@@ -54,7 +77,7 @@ export default function Accueil() {
             ))}
           </ul>
         )}
-        <p className="note">Les ventes, l'encaissé et la marge apparaîtront avec la vente au comptoir (phase 3).</p>
+        <p className="note">Les dépenses et le résultat estimé arriveront en phase 5.</p>
       </main>
     </>
   )

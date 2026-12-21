@@ -59,3 +59,29 @@ input[type="file"] { padding: 10px; }
 .choix { display: flex; gap: 10px; align-items: center; padding: 14px 12px; background: #fff; border: 2px solid var(--glace); border-radius: 10px; font-weight: 400; }
 .choix input { width: 20px; min-height: 20px; margin: 0; accent-color: var(--marine); }
 .apercu { width: 120px; border-radius: 10px; }
+
+.barre button { background: none; border: 0; border-top: 4px solid transparent; color: #fff; font: 14px var(--texte); padding: 16px 4px; cursor: pointer; }
+.pesee { background: #fff; border-radius: 10px; padding: 12px; }
+.pesee .tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pesee .reglage { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.pesee .reglage button, .plus { flex: none; width: 56px; height: 48px; border-radius: 10px; border: 2px solid var(--marine); background: #fff; color: var(--marine); font-size: 26px; cursor: pointer; }
+.plus { width: 48px; background: var(--marine); color: #fff; }
+.pesee .kg { display: flex; align-items: baseline; justify-content: center; font: 600 18px var(--titre); }
+.pesee .kg input { width: 4ch; border: 0; padding: 0; margin: 0 4px 0 0; text-align: right; font: 600 44px var(--titre); }
+.graduation { height: 16px; position: relative; margin: 4px 0;
+  background: repeating-linear-gradient(90deg, var(--marine) 0 2px, transparent 2px 40px) bottom / 100% 14px no-repeat,
+              repeating-linear-gradient(90deg, var(--glace) 0 1px, transparent 1px 8px) bottom / 100% 8px no-repeat; }
+.graduation::after { content: ""; position: absolute; left: calc(50% - 7px); top: -2px; border: 7px solid transparent; border-top: 12px solid var(--aiguille); }
+.totaux > .final { align-items: baseline; border-top: 2px solid var(--marine); margin-top: 6px; padding-top: 8px; font-weight: 700; }
+.totaux > .final .montant { font-size: 30px; }
+.totaux .montant { font-size: 30px; }
+fieldset { border: 0; display: grid; gap: 8px; }
+legend { font-weight: 600; margin-bottom: 6px; }
+.affichette { background: #fff; border-radius: 10px; padding: 16px; text-align: center; overflow-wrap: anywhere; }
+.affichette img { display: block; width: 100%; height: auto; }
+
+@media print {
+  .barre, .sans-impression { display: none !important; }
+  body, .ecran { background: #fff; }
+  .totaux, .affichette { border-radius: 0; }
+}

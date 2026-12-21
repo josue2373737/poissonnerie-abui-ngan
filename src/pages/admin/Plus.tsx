@@ -9,6 +9,8 @@ export default function Plus() {
     <>
       <header className="entete"><h1>Plus</h1></header>
       <main>
+        <Link className="bouton" to="/admin/qr">QR code de la caisse</Link>
+        <Link className="bouton" to="/admin/reductions">Réductions</Link>
         <Link className="bouton" to="/admin/equipe">Gérer l'équipe</Link>
         <Ajouts titre="Fournisseurs" table="fournisseurs" avecTelephone />
         <Ajouts titre="Catégories" table="categories" />

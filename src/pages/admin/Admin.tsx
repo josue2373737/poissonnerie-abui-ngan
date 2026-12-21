@@ -7,6 +7,7 @@ export default function Admin() {
 
   if (chargement) return <p className="attente">Chargement…</p>
   if (!session) return <Navigate to="/connexion" replace />
+  if (profil?.actif && profil.role === 'vendeur') return <Navigate to="/vendeur" replace />
   // Le contrôle réel des droits est fait par la base : ceci ne sert qu'à l'affichage.
   if (!profil?.actif || profil.role !== 'admin') {
     return (
@@ -24,6 +25,7 @@ export default function Admin() {
       <Outlet />
       <nav className="barre">
         <NavLink to="/admin" end>Accueil</NavLink>
+        <NavLink to="/admin/ventes">Ventes</NavLink>
         <NavLink to="/admin/produits">Produits</NavLink>
         <NavLink to="/admin/stocks">Stocks</NavLink>
         <NavLink to="/admin/plus">Plus</NavLink>

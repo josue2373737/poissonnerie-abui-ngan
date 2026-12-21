@@ -15,3 +15,12 @@ export const libelleMouvement: Record<TypeMouvement, string> = {
   arrivage: 'Arrivage', perte: 'Perte', deterioration: 'Produit détérioré', prelevement: 'Prélèvement interne',
   correction: 'Correction', vente: 'Vente', annulation: 'Annulation',
 }
+
+export const libelleMode = { especes: 'Espèces', orange_money: 'Orange Money' } as const
+export const libellePaiement = {
+  en_attente: 'Pas encore payé', verification: 'En cours de vérification', paye: 'Payé', echoue: 'Échoué', rembourse: 'Remboursé',
+} as const
+export const heure = (date: string) => new Date(date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Douala' })
+/** 2500 grammes deviennent « 2,5 » dans un champ de saisie. */
+export const enSaisie = (grammes: number) => String(grammes / 1000).replace('.', ',')
+export const montantLigne = (grammes: number, prixKg: number) => Math.round((grammes * prixKg) / 1000)

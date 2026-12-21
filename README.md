@@ -13,6 +13,7 @@ Application web installable (PWA) pour gérer la poissonnerie depuis un smartpho
 - Conception : [besoins](docs/conception/01-besoins.md), [architecture et arborescence](docs/conception/02-architecture.md), [charte graphique](docs/conception/03-charte-graphique.md)
 - [Maquettes mobiles](maquettes/index.html) : ouvrir le fichier dans un navigateur
 - [Installation et premier compte](docs/installation.md)
+- [Vente au comptoir](docs/vente-au-comptoir.md)
 
 ## Technologies prévues
 
@@ -21,8 +22,8 @@ React + Vite + TypeScript, Vite PWA, Supabase (PostgreSQL, authentification, sto
 ## Avancement
 
 - [ ] Phase 1 : conception et identité graphique (livrée, à valider par la propriétaire)
-- [x] Phase 2 : catalogue et administration (essayée avec succès le 21 décembre 2026)
-- [ ] Phase 3 : ventes physiques par QR code
+- [ ] Phase 2 : catalogue et administration (développée, pas encore essayée avec de vraies données)
+- [ ] Phase 3 : ventes physiques par QR code (développée, à essayer)
 - [ ] Phase 4 : boutique en ligne
 - [ ] Phase 5 : finances et livraisons
 - [ ] Phase 6 : personnalisation et fidélisation

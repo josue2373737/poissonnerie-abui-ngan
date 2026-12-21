@@ -36,7 +36,7 @@ Les écailles n'apparaissent que dans les en-têtes.
 - Boutons : hauteur minimale 48 px, coins de 10 px. Un seul bouton principal par écran.
 - Listes : une ligne par produit, photo à gauche, prix au kilo sous le nom.
 - Statuts : mot écrit en toutes lettres avec une couleur, jamais la couleur seule.
-- Navigation : barre en bas, quatre entrées au maximum.
+- Navigation : barre en bas, cinq entrées au maximum.
 
 ## Ton
 
