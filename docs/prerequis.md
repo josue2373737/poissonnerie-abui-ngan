@@ -5,7 +5,7 @@
 | Élément | État |
 |---|---|
 | Compte GitHub | Disponible |
-| Compte Supabase | Disponible (une organisation et un projet existent) |
+| Compte Supabase | Disponible. Prévoir un projet séparé pour la poissonnerie : le projet existant sert à une autre application |
 | Node.js sur l'ordinateur | Installé |
 | Logo et couleurs | L'affiche suffit pour commencer |
 
