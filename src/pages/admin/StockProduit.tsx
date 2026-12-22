@@ -3,6 +3,7 @@ import { useParams } from 'react-router'
 import { supabase } from '../../lib/supabase'
 import { useChargement } from '../../lib/useChargement'
 import { useEnvoi } from '../../lib/useEnvoi'
+import { annoncer } from '../../lib/annonce'
 import { aujourdhui, enEntier, enGrammes, fcfa, jour, kg, libelleMouvement } from '../../lib/format'
 import type { Fournisseur, Lot, Mouvement, Produit } from '../../lib/types'
 
@@ -10,7 +11,7 @@ type Panneau = 'arrivage' | 'sortie' | { lot: Lot } | null
 
 export default function StockProduit() {
   const { id = '' } = useParams()
-  const produit = useChargement<Produit>(() => supabase.from('produits').select('*').eq('id', id).single(), id)
+  const produit = useChargement<Produit>(() => supabase.from('produits').select('*, disponible_g').eq('id', id).single(), id)
   const lots = useChargement<Lot[]>(() =>
     supabase.from('lots').select('*, fournisseurs(nom)').eq('produit_id', id).gt('restant_g', 0)
       .order('date_arrivee').order('cree_le'), id)
@@ -31,7 +32,9 @@ export default function StockProduit() {
       <header className="entete"><h1>{produit.donnees?.nom ?? 'Stock'}</h1></header>
       <main>
         {erreur && <p className="alerte" role="alert">{erreur}</p>}
-        <div className="chiffre">En stock<span className="montant">{produit.donnees ? kg(produit.donnees.stock_g) : '…'}</span></div>
+        <div className="chiffre">En stock<span className="montant">{produit.donnees ? kg(produit.donnees.stock_g) : '…'}</span>
+          {produit.donnees && produit.donnees.stock_g > produit.donnees.disponible_g && <small>Dont {kg(produit.donnees.stock_g - produit.donnees.disponible_g)} réservés par des commandes confirmées</small>}
+        </div>
 
         {panneau === 'arrivage' ? <Arrivage produit={id} termine={termine} annuler={() => setPanneau(null)} />
           : panneau === 'sortie' ? <Sortie produit={id} termine={termine} annuler={() => setPanneau(null)} />
@@ -110,6 +113,7 @@ function Arrivage({ produit, termine, annuler }: Actions & { produit: string }) 
       p_observation: String(champs.get('observation')).trim() || null,
     })
     if (error) throw error
+    annoncer('Arrivage enregistré.')
     termine()
   })
   return (

@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { supabase } from '../../lib/supabase'
 import { useChargement } from '../../lib/useChargement'
-import { enGrammes, enSaisie, fcfa, kg, montantLigne } from '../../lib/format'
+import { annoncer } from '../../lib/annonce'
+import { enGrammes, enSaisie, fcfa, kg, libelleMode, montantLigne } from '../../lib/format'
 import { remise } from '../../lib/reductions'
-import Pesee from '../../components/Pesee'
+import Balance from '../../components/Balance'
+import { Erreur } from '../../components/Etats'
 import type { ModePaiement, Produit, Promotion, Vente as V } from '../../lib/types'
 
 type Ligne = { id: string; saisie: string; declare: number | null }
@@ -13,7 +15,7 @@ export default function Vente() {
   const { id = 'nouvelle' } = useParams()
   const nouvelle = id === 'nouvelle'
   const aller = useNavigate()
-  const produits = useChargement<Produit[]>(() => supabase.from('produits').select('*').order('nom'))
+  const produits = useChargement<Produit[]>(() => supabase.from('produits').select('*, disponible_g').order('nom'))
   const promotions = useChargement<Promotion[]>(() => supabase.from('promotions').select('*').eq('actif', true).order('nom'))
   const demande = useChargement<V | null>(
     () => nouvelle ? Promise.resolve({ data: null, error: null })
@@ -26,6 +28,8 @@ export default function Vente() {
   const [promo, setPromo] = useState('')
   const [occupe, setOccupe] = useState(false)
   const [probleme, setProbleme] = useState('')
+  // Deux gestes pour encaisser : un récapitulatif, puis la confirmation.
+  const [verification, setVerification] = useState(false)
 
   useEffect(() => {
     if (demande.donnees) {
@@ -35,6 +39,7 @@ export default function Vente() {
 
   // Même identifiant tant que rien ne change : un renvoi après coupure n'enregistre pas la vente deux fois.
   const cle = useMemo(() => crypto.randomUUID(), [lignes, mode, recu, reference, promo])
+  useEffect(() => setVerification(false), [cle])
 
   const liste = produits.donnees
   const detail = liste ? lignes.map(l => ({ ...l, produit: liste.find(p => p.id === l.id)!, grammes: enGrammes(l.saisie) || 0 })).filter(l => l.produit) : []
@@ -45,8 +50,13 @@ export default function Vente() {
   const reduction = choisie ? remise(choisie, panier)! : 0
   const traitee = demande.donnees && demande.donnees.statut !== 'a_valider'
 
+  function verifier() {
+    if (!detail.length || detail.some(l => l.grammes < 50)) return setProbleme('Indiquez le poids de chaque produit.')
+    setProbleme('')
+    setVerification(true)
+  }
+
   async function valider() {
-    if (!detail.length || detail.some(l => l.grammes <= 0)) return setProbleme('Indiquez le poids de chaque produit.')
     setOccupe(true)
     setProbleme('')
     const { data, error } = await supabase.rpc('valider_vente', {
@@ -57,7 +67,11 @@ export default function Vente() {
       p_reference: mode === 'orange_money' ? reference.trim() || null : null,
     })
     setOccupe(false)
-    if (error) return setProbleme(error.message || 'La validation a échoué. Réessayez.')
+    if (error) {
+      setVerification(false)
+      return setProbleme(error.message || 'La validation a échoué. Réessayez.')
+    }
+    annoncer('Vente enregistrée.')
     aller(`/facture/${(data as { jeton: string }).jeton}`, { replace: true })
   }
 
@@ -73,23 +87,39 @@ export default function Vente() {
     <>
       <header className="entete"><h1>{nouvelle ? 'Nouvelle vente' : `Demande n° ${demande.donnees?.numero_attente ?? ''}`}</h1></header>
       <main>
-        {erreur && <p className="alerte" role="alert">{erreur}</p>}
-        {traitee ? <p>Cette demande a déjà été traitée.</p> : (
+        <Erreur message={erreur} reessayer={() => { produits.recharger(); demande.recharger(); promotions.recharger() }} />
+        {traitee ? <p>Cette demande a déjà été traitée.</p> : verification ? (
+          <div className="recapitulatif">
+            <div className="totaux">
+              {detail.map(l => <div key={l.id}><span>{l.produit.nom}, {kg(l.grammes)}</span><b>{fcfa(montantLigne(l.grammes, l.produit.prix_kg))}</b></div>)}
+              {reduction > 0 && <div><span>Réduction</span><b>− {fcfa(reduction)}</b></div>}
+              <div className="final"><span>{recu ? 'Reçu' : 'À recevoir'}, {libelleMode[mode]}</span><b className="montant">{fcfa(brut - reduction)}</b></div>
+            </div>
+            <button className="bouton" onClick={valider} disabled={occupe}>{occupe ? 'Validation…' : 'Confirmer la vente'}</button>
+            <button className="bouton secondaire" onClick={() => setVerification(false)} disabled={occupe}>Modifier</button>
+          </div>
+        ) : (
           <>
             {detail.map(l => (
-              <Pesee key={l.id} nom={l.produit.nom} prixKg={l.produit.prix_kg} saisie={l.saisie} pas={100}
+              <Balance key={l.id} nom={l.produit.nom} prixKg={l.produit.prix_kg} saisie={l.saisie} pas={100}
                 note={l.declare ? `Déclaré par le client : ${kg(l.declare)}` : undefined}
                 changer={saisie => setLignes(lignes.map(x => (x.id === l.id ? { ...x, saisie } : x)))}
                 retirer={() => setLignes(lignes.filter(x => x.id !== l.id))} />
             ))}
-            <label>Ajouter un produit
-              <select value="" onChange={e => setLignes([...lignes, { id: e.target.value, saisie: '1', declare: null }])}>
-                <option value="" disabled>Choisir</option>
-                {liste?.filter(p => p.actif && !lignes.some(l => l.id === p.id)).map(p => (
-                  <option key={p.id} value={p.id}>{p.nom}, {fcfa(p.prix_kg)} le kg ({kg(p.stock_g)} en stock)</option>
-                ))}
-              </select>
-            </label>
+            {!!liste?.some(p => p.actif && !lignes.some(l => l.id === p.id)) && (
+              <>
+                <h2>{detail.length ? 'Ajouter un produit' : 'Choisir un produit'}</h2>
+                <div className="tuiles serrees">
+                  {liste.filter(p => p.actif && !lignes.some(l => l.id === p.id)).map(p => (
+                    <button key={p.id} disabled={p.disponible_g <= 0} onClick={() => setLignes([...lignes, { id: p.id, saisie: '1', declare: null }])}>
+                      <b>{p.nom}</b>
+                      <span>{fcfa(p.prix_kg)} le kg</span>
+                      <small>{p.disponible_g > 0 ? `${kg(p.disponible_g)} disponibles` : 'Rien de disponible'}</small>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
             {!!detail.length && (
               <>
                 {!!applicables.length && (
@@ -102,23 +132,25 @@ export default function Vente() {
                 )}
                 <fieldset>
                   <legend>Paiement</legend>
-                  <label className="choix"><input type="radio" checked={mode === 'especes'} onChange={() => setMode('especes')} />Espèces</label>
-                  <label className="choix"><input type="radio" checked={mode === 'orange_money'} onChange={() => setMode('orange_money')} />Orange Money</label>
+                  <div className="segments">
+                    <label><input type="radio" checked={mode === 'especes'} onChange={() => setMode('especes')} />Espèces</label>
+                    <label><input type="radio" checked={mode === 'orange_money'} onChange={() => setMode('orange_money')} />Orange Money</label>
+                  </div>
                   <label className="choix"><input type="checkbox" checked={recu} onChange={e => setRecu(e.target.checked)} />L'argent est reçu</label>
                 </fieldset>
                 {mode === 'orange_money' && (
                   <label>Numéro de la transaction Orange Money<input value={reference} onChange={e => setReference(e.target.value)} /></label>
                 )}
-                <div className="totaux">
-                  {reduction > 0 && <div><span>Réduction</span><b>− {fcfa(reduction)}</b></div>}
-                  <div className="final"><span>À encaisser</span><b className="montant">{fcfa(brut - reduction)}</b></div>
-                </div>
-                {probleme && <p className="alerte" role="alert">{probleme}</p>}
-                <button className="bouton" onClick={valider} disabled={occupe}>{occupe ? 'Validation…' : 'Valider la vente'}</button>
               </>
             )}
-            {!nouvelle && demande.donnees && <button className="bouton secondaire" onClick={rejeter}>Rejeter la demande</button>}
-            {probleme && !detail.length && <p className="alerte" role="alert">{probleme}</p>}
+            {probleme && <p className="alerte" role="alert">{probleme}</p>}
+            {!!detail.length && (
+              <div className="collant">
+                <div className="totaux"><div className="final"><span>À encaisser</span><b className="montant">{fcfa(brut - reduction)}</b></div></div>
+                <button className="bouton" onClick={verifier}>Vérifier la vente</button>
+              </div>
+            )}
+            {!nouvelle && demande.donnees && <button className="lien" onClick={rejeter}>Rejeter la demande</button>}
           </>
         )}
       </main>

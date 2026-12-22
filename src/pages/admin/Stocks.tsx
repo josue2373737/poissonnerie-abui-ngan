@@ -5,7 +5,7 @@ import { kg } from '../../lib/format'
 import type { Produit } from '../../lib/types'
 
 export default function Stocks() {
-  const { donnees, erreur } = useChargement<Produit[]>(() => supabase.from('produits').select('*').order('nom'))
+  const { donnees, erreur } = useChargement<Produit[]>(() => supabase.from('produits').select('*, disponible_g').order('nom'))
   return (
     <>
       <header className="entete"><h1>Stocks</h1></header>
@@ -24,6 +24,7 @@ export default function Stocks() {
                       {p.stock_g === 0 ? <small className="alerte">Épuisé</small>
                         : p.stock_g <= p.seuil_g ? <small className="alerte">Sous le seuil de {kg(p.seuil_g)}</small>
                         : <small className="ok">Suffisant</small>}
+                      {p.stock_g > p.disponible_g && <small>{kg(p.stock_g - p.disponible_g)} réservés par des commandes</small>}
                     </span>
                     <span className="montant">{kg(p.stock_g)}</span>
                   </Link>

@@ -29,7 +29,10 @@ export const libelleStatut = {
   nouvelle: 'Nouvelle commande', attente: 'En attente de confirmation', confirmee: 'Confirmée', preparation: 'En préparation',
   prete: 'Prête pour livraison', livraison: 'En cours de livraison', livree: 'Livrée', annulee: 'Annulée',
 } as const
-export const libelleCategorie: Record<string, string> = {
-  marchandises: 'Achat de marchandises', transport: 'Transport', glace: 'Glace et conservation', electricite: 'Électricité',
-  emballages: 'Emballages', entretien: 'Entretien', livraison: 'Livraison', salaires: 'Salaires', autres: 'Autres charges',
-}
+
+export const libelleTransaction = {
+  enregistrement: 'Enregistré', verification: 'Signalé, à vérifier', encaissement: 'Argent reçu', rejet: 'Rejeté',
+  annulation: 'Annulé', remboursement: 'Remboursé',
+} as const
+export const moment = (date: string) => `${jour(date)} à ${heure(date)}`
+export const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`

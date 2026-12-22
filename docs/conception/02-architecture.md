@@ -14,7 +14,7 @@ flowchart LR
     F[Fonctions serveur] --- DB
     I[Images] --- DB
   end
-  F --> OM[Orange Money]
+  F -.-> OM[Orange Money, non connecté]
 ```
 
 Une seule application web (React, Vite, PWA). Chaque espace est chargé séparément pour économiser les données.
@@ -24,21 +24,22 @@ Une seule application web (React, Vite, PWA). Chaque espace est chargé séparé
 | Adresse | Écran | Accès |
 |---|---|---|
 | `/` | Catalogue | Public |
-| `/produit/:id` | Fiche produit | Public |
 | `/panier` | Panier | Public |
 | `/commande` | Coordonnées et paiement | Public |
 | `/suivi/:jeton` | Suivi d'une commande | Lien personnel |
-| `/mes-achats` | Historique | Numéro vérifié |
+| `/mes-commandes` | Commandes passées depuis ce téléphone | Public |
 | `/comptoir` | Déclaration d'achat (cible du QR code) | Public |
 | `/facture/:jeton` | Facture | Lien personnel |
 | `/connexion` | Connexion du personnel | Personnel |
 | `/vendeur` | Ventes à valider | Vendeur |
 | `/vendeur/vente/:id` | Vérification et encaissement | Vendeur |
+| `/vendeur/preparer` | Pesée des commandes confirmées | Vendeur |
 | `/livraisons` | Livraisons affectées | Livreur |
 | `/admin` | Tableau de bord | Administratrice |
 | `/admin/stocks` | Stocks, lots, arrivages, pertes | Administratrice |
 | `/admin/commandes` | Commandes et livraisons | Administratrice |
-| `/admin/finances` | Dépenses, clôture, rapports | Administratrice |
+| `/admin/ventes` | Ventes et historique des paiements | Administratrice |
+| `/admin/depenses`, `/admin/rapports` | Dépenses, rapports et clôture | Administratrice |
 | `/admin/plus` | Produits, réductions, équipe, réglages | Administratrice |
 
 ## Parcours d'une vente au comptoir
@@ -65,7 +66,9 @@ stateDiagram-v2
   EnAttente --> Confirmee: stock réservé
   Confirmee --> EnPreparation: pesée
   EnPreparation --> Prete: stock déduit
+  Prete --> Prete: accord du client si écart
   Prete --> EnLivraison
+  EnLivraison --> Prete: livraison échouée
   EnLivraison --> Livree
   Nouvelle --> Annulee
   Confirmee --> Annulee: stock libéré

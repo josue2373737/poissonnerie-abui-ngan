@@ -1,10 +1,11 @@
 import { useMemo, useRef, useState } from 'react'
-import { Navigate, useNavigate } from 'react-router'
+import { Link, Navigate, useNavigate } from 'react-router'
 import { supabase } from '../lib/supabase'
 import { useChargement } from '../lib/useChargement'
 import { useEnvoi } from '../lib/useEnvoi'
 import { enGrammes, fcfa, montantLigne } from '../lib/format'
 import { retenirCommande, useNettoyagePanier, usePanier } from '../lib/panier'
+import { Erreur } from '../components/Etats'
 import type { ModePaiement, Produit } from '../lib/types'
 
 export default function Commande() {
@@ -23,14 +24,21 @@ export default function Commande() {
     return s + (p ? montantLigne(enGrammes(a.saisie) || 0, p.prix_kg) : 0)
   }, 0)
   const frais = reglages.donnees?.frais_livraison ?? 0
+  const pret = !!produits.donnees && !!reglages.donnees
 
   const { envoyer, occupe, erreur } = useEnvoi(async champs => {
     const { data, error } = await supabase.rpc('passer_commande', {
       p_lignes: panier.map(a => ({ produit_id: a.id, poids_g: enGrammes(a.saisie) })),
       p_nom: champs.get('nom'), p_telephone: champs.get('telephone'), p_adresse: champs.get('adresse'),
       p_note: champs.get('note'), p_mode: mode, p_cle: cle,
+      // La base refait le calcul et refuse si les prix ont changé entre-temps.
+      p_total_attendu: sousTotal + frais,
     })
-    if (error) throw error
+    if (error) {
+      produits.recharger()
+      reglages.recharger()
+      throw error
+    }
     const { jeton } = data as { jeton: string }
     retenirCommande(jeton)
     partie.current = true
@@ -41,17 +49,20 @@ export default function Commande() {
   if (!panier.length && !partie.current) return <Navigate to="/panier" replace />
   return (
     <div className="ecran">
-      <header className="entete"><h1>Livraison et paiement</h1></header>
+      <header className="entete"><Link className="retour" to="/panier">Retour au panier</Link><h1>Livraison et paiement</h1></header>
       <main>
+        <Erreur message={produits.erreur || reglages.erreur} reessayer={() => { produits.recharger(); reglages.recharger() }} />
         <form onSubmit={envoyer}>
           <label>Nom et prénom<input name="nom" autoComplete="name" required /></label>
-          <label>Téléphone<input name="telephone" type="tel" autoComplete="tel" placeholder="6 XX XX XX XX" required /></label>
+          <label>Téléphone<input name="telephone" type="tel" inputMode="tel" autoComplete="tel" placeholder="6 XX XX XX XX" required /></label>
           <label>Adresse de livraison<input name="adresse" autoComplete="street-address" placeholder="Quartier, repère" required /></label>
-          <label>Remarque (découpe, horaire), facultative<input name="note" /></label>
+          <label>Consignes, facultatives<input name="note" placeholder="Découpe, horaire" maxLength={300} /></label>
           <fieldset>
             <legend>Paiement</legend>
-            <label className="choix"><input type="radio" checked={mode === 'especes'} onChange={() => setMode('especes')} />Espèces à la livraison</label>
-            <label className="choix"><input type="radio" checked={mode === 'orange_money'} onChange={() => setMode('orange_money')} />Orange Money</label>
+            <div className="segments">
+              <label><input type="radio" name="mode" checked={mode === 'especes'} onChange={() => setMode('especes')} />Espèces à la livraison</label>
+              <label><input type="radio" name="mode" checked={mode === 'orange_money'} onChange={() => setMode('orange_money')} />Orange Money</label>
+            </div>
           </fieldset>
           {mode === 'orange_money' && <p className="note">Ne payez rien maintenant : la poissonnerie vous appelle avec le montant exact après la pesée.</p>}
           <div className="totaux">
@@ -60,7 +71,7 @@ export default function Commande() {
             <div className="final"><span>Total provisoire</span><b className="montant">{fcfa(sousTotal + frais)}</b></div>
           </div>
           {erreur && <p className="alerte" role="alert">{erreur}</p>}
-          <button className="bouton" disabled={occupe}>{occupe ? 'Envoi…' : 'Confirmer la commande'}</button>
+          <button className="bouton" disabled={occupe || !pret}>{occupe ? 'Envoi…' : 'Confirmer la commande'}</button>
         </form>
       </main>
     </div>

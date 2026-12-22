@@ -4,6 +4,7 @@ import { useChargement } from '../lib/useChargement'
 import { fcfa, jour, libelleStatut } from '../lib/format'
 import { commandesEnregistrees, oublierCommandes } from '../lib/panier'
 import EnteteClient from '../components/EnteteClient'
+import { Chargement, Erreur } from '../components/Etats'
 import type { SuiviCommande } from '../lib/types'
 
 type Connue = SuiviCommande & { jeton: string }
@@ -20,17 +21,23 @@ export default function MesCommandes() {
   return (
     <div className="ecran">
       <EnteteClient />
-      <div className="entete"><h1>Mes commandes</h1></div>
       <main>
-        {erreur && <p className="alerte" role="alert">{erreur}</p>}
-        {donnees?.length === 0 && <p>Aucune commande passée depuis ce téléphone.</p>}
+        <h1>Mes commandes</h1>
+        <p className="note">Les commandes passées depuis ce téléphone. Rien n'est enregistré sur un compte.</p>
+        <Erreur message={erreur} reessayer={recharger} />
+        {!donnees && !erreur && <Chargement />}
+        {donnees?.length === 0 && <p>Aucune commande pour le moment. <Link to="/">Voir les poissons</Link>.</p>}
         {!!donnees?.length && (
           <>
             <ul className="liste">
               {donnees.map(c => (
                 <li key={c.jeton}>
                   <Link to={`/suivi/${c.jeton}`}>
-                    <span className="nom"><b>{c.lignes.map(l => l.nom).join(', ')}</b><small>{jour(c.date)}, {libelleStatut[c.statut]}</small></span>
+                    <span className="nom">
+                      <b>{c.lignes.map(l => l.nom).join(', ')}</b>
+                      <small>{jour(c.date)}, {libelleStatut[c.statut]}</small>
+                      {c.accord === 'requis' && <small className="alerte">Votre accord est attendu</small>}
+                    </span>
                     <span className="montant">{fcfa(c.total)}</span>
                   </Link>
                 </li>

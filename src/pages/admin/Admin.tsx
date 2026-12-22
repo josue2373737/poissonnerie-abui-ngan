@@ -3,9 +3,10 @@ import { useAuth } from '../../lib/auth'
 import { supabase } from '../../lib/supabase'
 import { useChargement } from '../../lib/useChargement'
 import { useActualisation } from '../../lib/useActualisation'
+import { Balance, Colis, Menu, Tableau, Ticket } from '../../components/Icones'
 
 export default function Admin() {
-  const { chargement, session, profil } = useAuth()
+  const { chargement, session, profil, horsLigne } = useAuth()
 
   if (chargement) return <p className="attente">Chargement…</p>
   if (!session) return <Navigate to="/connexion" replace />
@@ -15,10 +16,11 @@ export default function Admin() {
   if (!profil?.actif || profil.role !== 'admin') {
     return (
       <div className="ecran">
-        <header className="entete"><h1>Accès en attente</h1></header>
+        <header className="entete"><h1>{horsLigne ? 'Connexion impossible' : 'Accès en attente'}</h1></header>
         <main>
-          <p>Votre compte n'est pas encore activé. Demandez à l'administratrice de l'activer.</p>
-          <button className="bouton" onClick={() => supabase.auth.signOut()}>Se déconnecter</button>
+          <p>{horsLigne ? 'Vos droits n’ont pas pu être vérifiés. Vérifiez le réseau, puis réessayez.' : "Votre compte n'est pas encore activé. Demandez à l'administratrice de l'activer."}</p>
+          {horsLigne && <button className="bouton" onClick={() => location.reload()}>Réessayer</button>}
+          <button className="bouton secondaire" onClick={() => supabase.auth.signOut()}>Se déconnecter</button>
         </main>
       </div>
     )
@@ -27,11 +29,11 @@ export default function Admin() {
     <div className="ecran gestion">
       <Outlet />
       <nav className="barre">
-        <NavLink to="/admin" end>Accueil</NavLink>
-        <NavLink to="/admin/ventes">Ventes</NavLink>
-        <NavLink to="/admin/commandes">Commandes<NouvellesCommandes /></NavLink>
-        <NavLink to="/admin/stocks">Stocks</NavLink>
-        <NavLink to="/admin/plus">Plus</NavLink>
+        <NavLink to="/admin" end><Tableau />Accueil</NavLink>
+        <NavLink to="/admin/ventes"><Ticket />Ventes</NavLink>
+        <NavLink to="/admin/commandes"><Colis />Commandes<NouvellesCommandes /></NavLink>
+        <NavLink to="/admin/stocks"><Balance />Stocks</NavLink>
+        <NavLink to="/admin/plus"><Menu />Plus</NavLink>
       </nav>
     </div>
   )

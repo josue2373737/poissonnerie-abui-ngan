@@ -2,6 +2,13 @@
 
 Méthode : lecture de tout le dépôt (6 migrations, application, documentation), contrôle de la base en ligne (droits, fonctions, conseils de sécurité Supabase) et reproduction des failles dans une transaction entièrement annulée. La base ne contenait alors aucune vente, commande ni dépense.
 
+## Suite donnée (22 décembre 2026)
+
+- **Corrigés** : C1 à C4, E1 à E8, M1 à M10, F5 et F6. Les corrections de base sont dans trois migrations (`20261222070601`, `20261222071153`, `20261222071156`) et vérifiées par les [scénarios](tests.md).
+- **Trouvé pendant les vérifications et corrigé** : le catalogue ne s'affichait pas hors connexion, car la règle de cache ne s'appliquait jamais à l'adresse de Supabase.
+- **Restent ouverts** : F1 et F2 (réglages Supabase, action du propriétaire), F3 et F4 (acceptés).
+- Les règles commerciales modifiées sont à valider : voir [décisions](decisions.md).
+
 ## Ce qui tient
 
 - Sécurité par ligne (RLS) active sur toutes les tables, droits retirés puis rouverts colonne par colonne.
@@ -44,7 +51,7 @@ Méthode : lecture de tout le dépôt (6 migrations, application, documentation)
 | M6 | Si un écran ne se charge pas après une mise à jour, l'application affiche une erreur technique. | Écran d'erreur avec « Réessayer » |
 | M7 | Une coupure réseau à la connexion affiche « Accès en attente ». | Message réseau distinct |
 | M8 | Aucun en-tête de sécurité sur le site. | Fichier `_headers` |
-| M9 | Aucun test automatisé. | Tests de calcul et scénarios en base |
+| M9 | Aucun test automatisé. | Scénarios automatisés en base (`supabase/tests/scenarios.sql`) |
 | M10 | Les nouvelles tables recevraient par défaut tous les droits publics. | Droits par défaut retirés |
 
 ## Problèmes faibles

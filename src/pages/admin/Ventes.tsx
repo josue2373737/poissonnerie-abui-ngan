@@ -2,81 +2,85 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { supabase } from '../../lib/supabase'
 import { useChargement } from '../../lib/useChargement'
-import { useEnvoi } from '../../lib/useEnvoi'
 import { aujourdhui, fcfa, heure, kg, libelleMode, libellePaiement } from '../../lib/format'
-import type { Vente } from '../../lib/types'
+import { ActionsPaiement, Annulation, Historique, LigneTransaction } from '../../components/Paiement'
+import { Chargement, Erreur } from '../../components/Etats'
+import type { Transaction, Vente } from '../../lib/types'
 
 export default function Ventes() {
   const [date, setDate] = useState(aujourdhui())
-  const { donnees, erreur, recharger } = useChargement<Vente[]>(() =>
+  const [vue, setVue] = useState<'ventes' | 'paiements'>('ventes')
+  const ventes = useChargement<Vente[]>(() =>
     supabase.from('ventes').select('*, lignes_vente(*), paiements(*)').eq('jour', date).not('facture', 'is', null)
       .order('validee_le', { ascending: false }).returns<Vente[]>(), date)
-  const [annulation, setAnnulation] = useState('')
-  const [probleme, setProbleme] = useState('')
+  // Une journée à Yaoundé (UTC+1, sans heure d'été).
+  const lendemain = new Date(Date.parse(date) + 86400_000).toISOString().slice(0, 10)
+  const journal = useChargement<Transaction[]>(() =>
+    supabase.from('transactions').select('*, ventes(facture)').gte('cree_le', `${date}T00:00:00+01:00`).lt('cree_le', `${lendemain}T00:00:00+01:00`)
+      .order('id', { ascending: false }).returns<Transaction[]>(), date)
+  const recharger = () => { ventes.recharger(); journal.recharger() }
 
-  const validees = donnees?.filter(v => v.statut === 'validee') ?? []
+  const validees = ventes.donnees?.filter(v => v.statut === 'validee') ?? []
   const total = validees.reduce((s, v) => s + v.total + v.frais, 0)
-  const encaisse = validees.reduce((s, v) => s + (v.paiements?.statut === 'paye' ? v.total + v.frais : 0), 0)
-
-  async function confirmer(v: Vente) {
-    if (!confirm(`Confirmer que ${fcfa(v.total + v.frais)} ont bien été reçus ?`)) return
-    const { error } = await supabase.rpc('confirmer_paiement', { p_vente: v.id })
-    setProbleme(error?.message ?? '')
-    recharger()
-  }
+  const attente = validees.reduce((s, v) => s + (v.paiements?.statut === 'paye' ? 0 : v.total + v.frais), 0)
 
   return (
     <>
       <header className="entete"><h1>Ventes</h1></header>
       <main>
-        <Link className="bouton" to="/vendeur">Servir au comptoir</Link>
+        <Link className="bouton" to="/vendeur/vente/nouvelle">Nouvelle vente</Link>
         <label>Journée<input type="date" value={date} max={aujourdhui()} onChange={e => e.target.value && setDate(e.target.value)} /></label>
-        {(erreur || probleme) && <p className="alerte" role="alert">{erreur || probleme}</p>}
-        <div className="totaux">
-          <div><span>{validees.length} vente{validees.length > 1 ? 's' : ''}</span><b>{fcfa(total)}</b></div>
-          <div><span>Encaissé</span><b>{fcfa(encaisse)}</b></div>
-          <div><span>À recevoir ou à vérifier</span><b>{fcfa(total - encaisse)}</b></div>
+        <div className="onglets">
+          <button aria-pressed={vue === 'ventes'} onClick={() => setVue('ventes')}>Ventes</button>
+          <button aria-pressed={vue === 'paiements'} onClick={() => setVue('paiements')}>Historique des paiements</button>
         </div>
-        {donnees?.map(v => (
-          <div className="totaux" key={v.id}>
-            <div><b>{v.facture}</b><span>{heure(v.validee_le!)}</span></div>
-            <p className="note">{v.canal === 'en_ligne' && 'Commande en ligne. '}{v.lignes_vente.map(l => `${l.nom} ${kg(l.poids_g)}`).join(', ')}</p>
-            <div className="final"><span>{v.statut === 'annulee' ? 'Annulée' : 'Total'}</span><b className="montant">{fcfa(v.total + v.frais)}</b></div>
-            {v.paiements && (
-              <div>
-                <span>{libelleMode[v.paiements.mode]}{v.paiements.reference && `, ${v.paiements.reference}`}</span>
-                <b className={v.paiements.statut === 'paye' ? 'ok' : 'alerte'}>{libellePaiement[v.paiements.statut]}</b>
-              </div>
-            )}
-            {v.motif_annulation && <p className="note">Motif : {v.motif_annulation}</p>}
-            <div>
-              <Link to={`/facture/${v.jeton}`}>Voir la facture</Link>
-              {v.statut === 'validee' && annulation !== v.id && <button className="lien" onClick={() => setAnnulation(v.id)}>Annuler la vente</button>}
+        <Erreur message={ventes.erreur || journal.erreur} reessayer={recharger} />
+        {vue === 'paiements' ? (
+          <>
+            {journal.donnees?.length === 0 && <p>Aucun mouvement d'argent ce jour-là.</p>}
+            {!!journal.donnees?.length && <ul className="liste">{journal.donnees.map(t => <LigneTransaction key={t.id} t={t} />)}</ul>}
+          </>
+        ) : (
+          <>
+            <div className="totaux">
+              <div><span>{validees.length} vente{validees.length > 1 ? 's' : ''}</span><b>{fcfa(total)}</b></div>
+              <div><span>Encaissé</span><b>{fcfa(total - attente)}</b></div>
+              <div><span>À recevoir ou à vérifier</span><b>{fcfa(attente)}</b></div>
             </div>
-            {v.statut === 'validee' && v.paiements && ['en_attente', 'verification'].includes(v.paiements.statut) && (
-              <button className="bouton secondaire" onClick={() => confirmer(v)}>Confirmer le paiement</button>
-            )}
-            {annulation === v.id && <Annulation vente={v.id} fermer={() => { setAnnulation(''); recharger() }} />}
-          </div>
-        ))}
+            {!ventes.donnees && !ventes.erreur && <Chargement />}
+            {ventes.donnees?.length === 0 && <p>Aucune vente ce jour-là.</p>}
+            <div className="grille">
+              {ventes.donnees?.map(v => <Carte key={v.id} v={v} recharger={recharger} />)}
+            </div>
+          </>
+        )}
       </main>
     </>
   )
 }
 
-function Annulation({ vente, fermer }: { vente: string; fermer: () => void }) {
-  const { envoyer, occupe, erreur } = useEnvoi(async champs => {
-    const { error } = await supabase.rpc('annuler_vente', { p_vente: vente, p_motif: champs.get('motif') })
-    if (error) throw error
-    fermer()
-  })
+function Carte({ v, recharger }: { v: Vente; recharger: () => void }) {
+  const [annulation, setAnnulation] = useState(false)
+  const [historique, setHistorique] = useState(false)
+  const montant = v.total + v.frais
   return (
-    <form onSubmit={envoyer}>
-      <label>Motif de l'annulation<input name="motif" required /></label>
-      <p className="note">La marchandise revient en stock. Un paiement reçu passe à « Remboursé » : rendez l'argent au client.</p>
-      {erreur && <p className="alerte" role="alert">{erreur}</p>}
-      <button className="bouton" disabled={occupe}>Annuler cette vente</button>
-      <button className="bouton secondaire" type="button" onClick={fermer}>Garder la vente</button>
-    </form>
+    <article className="bloc">
+      <div className="bloc-tete"><b>{v.facture}</b><span className="montant">{fcfa(montant)}</span></div>
+      <p className="note">{heure(v.validee_le!)}{v.canal === 'en_ligne' && ', commande en ligne'}</p>
+      <p>{v.lignes_vente.map(l => `${l.nom} ${kg(l.poids_g)}`).join(', ')}</p>
+      {v.statut === 'annulee' ? <p className="alerte">Annulée{v.motif_annulation && ` : ${v.motif_annulation}`}</p> : v.paiements && (
+        <p className={v.paiements.statut === 'paye' ? 'ok' : 'alerte'}>
+          {libelleMode[v.paiements.mode]}{v.paiements.reference && `, ${v.paiements.reference}`} : {libellePaiement[v.paiements.statut]}
+        </p>
+      )}
+      {v.statut === 'validee' && v.paiements && <ActionsPaiement vente={v.id} montant={montant} paiement={v.paiements} fait={recharger} />}
+      {annulation && <Annulation type="vente" id={v.id} avecMarchandise fermer={() => setAnnulation(false)} fait={() => { setAnnulation(false); recharger() }} />}
+      <div className="cote-a-cote">
+        <Link to={`/facture/${v.jeton}`}>Facture</Link>
+        <button className="lien" onClick={() => setHistorique(!historique)}>{historique ? 'Masquer' : 'Historique'}</button>
+        {v.statut === 'validee' && !annulation && <button className="lien" onClick={() => setAnnulation(true)}>Annuler la vente</button>}
+      </div>
+      {historique && <Historique vente={v.id} />}
+    </article>
   )
 }

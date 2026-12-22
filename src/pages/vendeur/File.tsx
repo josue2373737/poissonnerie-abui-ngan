@@ -4,13 +4,16 @@ import { useAuth } from '../../lib/auth'
 import { useChargement } from '../../lib/useChargement'
 import { useActualisation } from '../../lib/useActualisation'
 import { aujourdhui, fcfa, heure, kg } from '../../lib/format'
+import { Chargement, Erreur } from '../../components/Etats'
 import type { Vente } from '../../lib/types'
 
 export default function File() {
   const moi = useAuth().profil!.id
+  const reglages = useChargement<{ declaration_heures: number }>(() => supabase.from('reglages').select('declaration_heures').single())
+  const heures = reglages.donnees?.declaration_heures ?? 12
   const attente = useChargement<Vente[]>(() =>
     supabase.from('ventes').select('*, lignes_vente(*)').eq('statut', 'a_valider')
-      .gte('cree_le', new Date(Date.now() - 12 * 3600_000).toISOString()).order('cree_le').returns<Vente[]>())
+      .gte('cree_le', new Date(Date.now() - heures * 3600_000).toISOString()).order('cree_le').returns<Vente[]>(), String(heures))
   const miennes = useChargement<Vente[]>(() =>
     supabase.from('ventes').select('*').eq('vendeur_id', moi).eq('statut', 'validee').eq('jour', aujourdhui())
       .order('validee_le', { ascending: false }).returns<Vente[]>())
@@ -18,11 +21,12 @@ export default function File() {
 
   return (
     <>
-      <header className="entete"><h1>Ventes au comptoir</h1></header>
+      <header className="entete"><h1>Au comptoir</h1></header>
       <main>
         <Link className="bouton" to="/vendeur/vente/nouvelle">Nouvelle vente</Link>
         <h2>Demandes à valider</h2>
-        {attente.erreur && <p className="alerte" role="alert">{attente.erreur}</p>}
+        <Erreur message={attente.erreur} reessayer={attente.recharger} />
+        {!attente.donnees && !attente.erreur && <Chargement lignes={2} />}
         {attente.donnees?.length === 0 && <p>Aucune demande. Elles apparaissent ici quand un client scanne le QR code.</p>}
         {!!attente.donnees?.length && (
           <ul className="liste">

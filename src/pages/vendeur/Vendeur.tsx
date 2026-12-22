@@ -1,6 +1,10 @@
-import { Link, Navigate, Outlet } from 'react-router'
+import { Navigate, NavLink, Outlet } from 'react-router'
 import { useAuth } from '../../lib/auth'
 import { supabase } from '../../lib/supabase'
+import { useChargement } from '../../lib/useChargement'
+import { useActualisation } from '../../lib/useActualisation'
+import { Colis, Sortie, Tableau, Ticket } from '../../components/Icones'
+import type { APreparer } from '../../lib/types'
 
 export default function Vendeur() {
   const { chargement, session, profil } = useAuth()
@@ -11,11 +15,18 @@ export default function Vendeur() {
     <div className="ecran">
       <Outlet />
       <nav className="barre">
-        <Link to="/vendeur">Au comptoir</Link>
+        <NavLink to="/vendeur" end><Ticket />Comptoir</NavLink>
+        <NavLink to="/vendeur/preparer"><Colis />Préparer<APeser /></NavLink>
         {profil.role === 'admin'
-          ? <Link to="/admin">Administration</Link>
-          : <button onClick={() => supabase.auth.signOut()}>Se déconnecter</button>}
+          ? <NavLink to="/admin"><Tableau />Gestion</NavLink>
+          : <button onClick={() => supabase.auth.signOut()}><Sortie />Quitter</button>}
       </nav>
     </div>
   )
+}
+
+function APeser() {
+  const { donnees, recharger } = useChargement<APreparer[]>(() => supabase.rpc('commandes_a_preparer'))
+  useActualisation(recharger, 30)
+  return donnees?.length ? <span className="pastille">{donnees.length}</span> : null
 }

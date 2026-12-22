@@ -9,7 +9,11 @@ import '@fontsource/manrope/500.css'
 import '@fontsource/manrope/700.css'
 import '@fontsource/playfair-display/600-italic.css'
 import '@fontsource/playfair-display/700.css'
+import '@fontsource/manrope/800.css'
 import './styles.css'
+import './lib/installation'
+import Messages from './components/Messages'
+import ErreurEcran from './components/ErreurEcran'
 import { AuthProvider } from './lib/auth'
 import Catalogue from './pages/Catalogue'
 import Connexion from './pages/Connexion'
@@ -25,7 +29,7 @@ import Vendeur from './pages/vendeur/Vendeur'
 // L'administration n'est téléchargée que par le personnel (économie de données).
 const page = (charger: () => Promise<{ default: React.ComponentType }>) => async () => ({ Component: (await charger()).default })
 
-const routeur = createBrowserRouter([
+const routeur = createBrowserRouter([{ errorElement: <ErreurEcran />, children: [
   { path: '/', element: <Catalogue /> },
   { path: '/connexion', element: <Connexion /> },
   { path: '/panier', element: <Panier /> },
@@ -40,6 +44,7 @@ const routeur = createBrowserRouter([
     element: <Vendeur />,
     children: [
       { index: true, lazy: page(() => import('./pages/vendeur/File')) },
+      { path: 'preparer', lazy: page(() => import('./pages/vendeur/Preparer')) },
       { path: 'vente/:id', lazy: page(() => import('./pages/vendeur/Vente')) },
     ],
   },
@@ -63,12 +68,13 @@ const routeur = createBrowserRouter([
     ],
   },
   { path: '*', element: <Catalogue /> },
-])
+] }])
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AuthProvider>
       <RouterProvider router={routeur} />
+      <Messages />
     </AuthProvider>
   </StrictMode>,
 )

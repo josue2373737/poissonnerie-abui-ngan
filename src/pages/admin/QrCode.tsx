@@ -5,7 +5,7 @@ export default function QrCode() {
   const adresse = `${location.origin}/comptoir`
   const [image, setImage] = useState('')
   useEffect(() => {
-    QRCode.toDataURL(adresse, { width: 900, margin: 2, color: { dark: '#012e52', light: '#ffffff' } }).then(setImage)
+    QRCode.toDataURL(adresse, { width: 900, margin: 2, color: { dark: '#082d43', light: '#ffffff' } }).then(setImage)
   }, [adresse])
   const essai = ['localhost', '127.0.0.1'].includes(location.hostname)
 

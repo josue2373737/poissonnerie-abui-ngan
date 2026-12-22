@@ -15,17 +15,18 @@ Application web installable (PWA) pour gérer la poissonnerie depuis un smartpho
 - [Installation et premier compte](docs/installation.md)
 - [Vente au comptoir](docs/vente-au-comptoir.md)
 - [Guide d'utilisation](docs/guide-utilisation.md)
+- [Audit](docs/audit.md), [décisions à valider](docs/decisions.md), [tests et résultats](docs/tests.md)
 
-## Technologies prévues
+## Technologies
 
 React + Vite + TypeScript, Vite PWA, Supabase (PostgreSQL, authentification, stockage). Hébergement : Cloudflare, en ligne sur https://abui-ngan.pehajosuemagloire.workers.dev (mise à jour : `npm run mettre-en-ligne`).
 
 ## Avancement
 
 - [ ] Phase 1 : conception et identité graphique (livrée, à valider par la propriétaire)
-- [ ] Phase 2 : catalogue et administration (développée, pas encore essayée avec de vraies données)
-- [ ] Phase 3 : ventes physiques par QR code (développée, à essayer)
-- [ ] Phase 4 : boutique en ligne (développée, à essayer)
-- [ ] Phase 5 : finances et livraisons (développée, à essayer)
+- [ ] Phase 2 : catalogue et administration (développée, à essayer avec de vraies données)
+- [ ] Phase 3 : ventes physiques par QR code (développée, règles testées en base, à essayer)
+- [ ] Phase 4 : boutique en ligne (développée, règles testées en base, à essayer)
+- [ ] Phase 5 : finances et livraisons (développée, règles testées en base, à essayer)
 - [ ] Phase 6 : personnalisation et fidélisation (en partie)
 - [ ] Phase 7 : tests et mise en production
