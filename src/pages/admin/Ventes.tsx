@@ -13,7 +13,7 @@ export default function Ventes() {
   const ventes = useChargement<Vente[]>(() =>
     supabase.from('ventes').select('*, lignes_vente(*), paiements(*)').eq('jour', date).not('facture', 'is', null)
       .order('validee_le', { ascending: false }).returns<Vente[]>(), date)
-  // Une journée à Yaoundé (UTC+1, sans heure d'été).
+  // Une journée au Cameroun (UTC+1, sans heure d'été).
   const lendemain = new Date(Date.parse(date) + 86400_000).toISOString().slice(0, 10)
   const journal = useChargement<Transaction[]>(() =>
     supabase.from('transactions').select('*, ventes(facture)').gte('cree_le', `${date}T00:00:00+01:00`).lt('cree_le', `${lendemain}T00:00:00+01:00`)

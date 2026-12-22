@@ -45,7 +45,7 @@ export default function Catalogue() {
         <section className="vitrine">
           <img src="/photos/etal.jpg" alt="Poissons frais sur la glace" width={1000} height={700} />
           <div className="vitrine-texte">
-            <h1>Poisson frais à Yaoundé, vendu au kilo</h1>
+            <h1>Poisson frais à Mbalmayo, vendu au kilo</h1>
             <p className="devise">La qualité d'abord, le sourire après.</p>
             <p>Commandez, nous pesons et nous livrons. Vous payez à la livraison, en espèces ou par Orange Money.</p>
             <div className="vitrine-actions">
@@ -113,14 +113,14 @@ export default function Catalogue() {
           <ol>
             <li><b>Vous commandez</b><span>Choisissez vos poissons et indiquez où vous livrer.</span></li>
             <li><b>Nous pesons</b><span>Le montant exact est calculé sur la balance. S'il s'écarte de plus de 10 %, nous vous demandons votre accord.</span></li>
-            <li><b>Vous recevez</b><span>Livraison à Yaoundé. Paiement en espèces ou par Orange Money.</span></li>
+            <li><b>Vous recevez</b><span>Livraison à domicile. Paiement en espèces ou par Orange Money.</span></li>
           </ol>
           <p>Un repas de famille ou un événement ? <a href="tel:+237658815101">Appelez le 6 58 81 51 01</a>, nous vous aidons à choisir la quantité.</p>
         </section>
       </main>
       <footer className="pied">
         <img src="/affiche.jpg" alt="Poissonnerie Abui ngan : la qualité d'abord, le sourire après" width={1200} height={300} loading="lazy" />
-        <p>Yaoundé, Cameroun. <a href="tel:+237679646907">6 79 64 69 07</a> ou <a href="tel:+237658815101">6 58 81 51 01</a></p>
+        <p>Marché Boucherie, Mbalmayo. <a href="tel:+237679646907">6 79 64 69 07</a> ou <a href="tel:+237658815101">6 58 81 51 01</a></p>
         <p>
           <Link to="/connexion">Accès du personnel</Link>
           {installer && <button className="lien" onClick={installer}>Installer l'application</button>}
