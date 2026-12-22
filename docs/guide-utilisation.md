@@ -12,6 +12,7 @@ Pour l'installer sur le téléphone, toucher **Installer l'application** en bas 
 ## Client (sans compte)
 
 - **Commander** : **Ajouter au panier**, régler le poids avec − et +, puis **Voir le panier** et **Passer la commande**.
+- **Livraison** : à Mbalmayo seulement. L'application l'indique mais ne contrôle pas l'adresse : la vérifier avant de confirmer la commande.
 - **Montant changé** : si la pesée s'écarte de plus de 10 %, la page de la commande demande d'accepter ou de refuser.
 - **Suivre** : la page de la commande se met à jour. **Mes commandes** garde l'historique sur le téléphone utilisé.
 - **Au comptoir** : scanner le QR code, choisir ses produits, envoyer au vendeur.

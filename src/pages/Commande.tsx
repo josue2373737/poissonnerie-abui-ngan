@@ -53,9 +53,10 @@ export default function Commande() {
       <main>
         <Erreur message={produits.erreur || reglages.erreur} reessayer={() => { produits.recharger(); reglages.recharger() }} />
         <form onSubmit={envoyer}>
+          <p>Nous livrons à Mbalmayo seulement.</p>
           <label>Nom et prénom<input name="nom" autoComplete="name" required /></label>
           <label>Téléphone<input name="telephone" type="tel" inputMode="tel" autoComplete="tel" placeholder="6 XX XX XX XX" required /></label>
-          <label>Adresse de livraison<input name="adresse" autoComplete="street-address" placeholder="Quartier, repère" required /></label>
+          <label>Adresse de livraison à Mbalmayo<input name="adresse" autoComplete="street-address" placeholder="Quartier, repère" required /></label>
           <label>Consignes, facultatives<input name="note" placeholder="Découpe, horaire" maxLength={300} /></label>
           <fieldset>
             <legend>Paiement</legend>
