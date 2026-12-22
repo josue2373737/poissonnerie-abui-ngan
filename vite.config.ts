@@ -28,6 +28,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: ['/sw-transition.js'],
+        globIgnores: ['sw-transition.js'],
         globPatterns: ['**/*.{js,css,html,png,jpg}', '**/*latin-*.woff2'],
         runtimeCaching: [
           {

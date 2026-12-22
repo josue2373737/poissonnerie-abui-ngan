@@ -25,6 +25,8 @@ Fichier : `supabase/tests/scenarios.sql`. Il s'exécute sur la vraie base et ann
 | En-têtes de sécurité : aucune ressource bloquée | Réussi sur la boutique, en local |
 | Installation proposée par le navigateur (Edge) | Aucun obstacle |
 | Boutique ouverte sans réseau | Réussi : 5 produits affichés, message de coupure |
+| Passage de l'ancienne version à la nouvelle (Edge) | Réussi : une seule visite suffit, y compris pour un appareil bloqué |
+| Mise à jour suivante | Réussi : message « Une nouvelle version est prête », pas de rechargement d'office |
 
 ## Pas encore testé
 
